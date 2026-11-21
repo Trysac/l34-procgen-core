@@ -93,7 +93,11 @@ internal sealed class WfcTiled : Generator
         JsonValue echo = JsonValue.Of("paths");
         if (raw is not null)
         {
-            if (raw.Kind == JsonKind.String && Array.IndexOf(Tilesets.BuiltIn, raw.Str) >= 0)
+            if (raw.Kind != JsonKind.String && raw.Kind != JsonKind.Object)
+            {
+                p.Error("tileset", "type");
+            }
+            else if (raw.Kind == JsonKind.String && Array.IndexOf(Tilesets.BuiltIn, raw.Str) >= 0)
             {
                 tiles = Tilesets.Get(raw.Str!);
                 echo = raw;

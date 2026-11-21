@@ -14,7 +14,8 @@ Usage:
 `hashes` prints, for each non-empty line of the file (one request per line), the SHA-256 of
 the canonical result followed by a space and its status.
 
-Parameter values are parsed as JSON when valid (31, "L", [1,2]) and taken as strings otherwise.
+Parameter values are parsed as JSON when valid and made of integers, strings, booleans, null,
+arrays and objects only (31, "L", [1,2]); anything else (1e1, 2.5, x) is taken as a string.
 
 Exit codes:
   0  success (gen: status ok)

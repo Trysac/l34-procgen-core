@@ -18,6 +18,8 @@ public static class Program
 
     public static int Main(string[] args)
     {
+        // Byte-identical stdout across implementations: UTF-8 without BOM, LF newlines.
+        Console.OutputEncoding = new UTF8Encoding(false);
         Console.Out.NewLine = "\n";
         Console.Error.NewLine = "\n";
         try
@@ -112,9 +114,21 @@ public static class Program
 
     internal static JsonValue ParseParam(string v)
     {
-        try { return JsonReader.Parse(Encoding.UTF8.GetBytes(v)); }
+        try
+        {
+            var parsed = JsonReader.Parse(Encoding.UTF8.GetBytes(v));
+            return HasNonInteger(parsed) ? JsonValue.Of(v) : parsed;
+        }
         catch (JsonParseException) { return JsonValue.Of(v); }
     }
+
+    private static bool HasNonInteger(JsonValue v) => v.Kind switch
+    {
+        JsonKind.NonInt => true,
+        JsonKind.Array => v.Items!.Exists(HasNonInteger),
+        JsonKind.Object => v.Members!.Exists(m => HasNonInteger(m.Value)),
+        _ => false,
+    };
 
     private static int Hash(string[] a, TextWriter stdout, TextWriter stderr)
     {

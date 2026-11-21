@@ -11,7 +11,6 @@ period: { start: '2026-11', end: null }
 role: Architect and sole engineer (spec, C#, C++, WASM, playground)
 stack: [c#, dotnet, c++, webassembly, typescript, vite, cmake, zig, xunit, catch2]
 links:
-  repo: https://github.com/Trysac/l34-procgen-core
   demo: null # needs-miguel: https://seedworks.<PORTFOLIO_DOMAIN> once the domain exists
   video: null
   docs: https://github.com/Trysac/l34-procgen-core/tree/main/docs
@@ -34,7 +33,7 @@ learnings:
   - A draw-by-draw normative spec let an independent agent implement C++ from text alone.
   - Golden hashes, property tests and crossdiff each catch bugs the other two miss.
   - Errors must be deterministic too, which is why both languages share one strict JSON reader.
-visibility: public
+visibility: private
 draft: true
 commercial:
   name: Seedworks

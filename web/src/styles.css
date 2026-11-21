@@ -54,7 +54,7 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; align-self: start; }
 label { font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
 .hint { color: var(--muted); font-weight: 400; }
-input, select, textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; min-height: 36px; }
+input, select, textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; min-height: 44px; }
 textarea { font-family: var(--mono); font-size: 0.82rem; min-height: 84px; resize: vertical; }
 input:disabled { opacity: 0.55; }
 .row { display: flex; gap: 6px; }
@@ -63,10 +63,10 @@ fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12p
 fieldset legend { font-weight: 700; padding: 0 4px; }
 fieldset .full { grid-column: 1 / -1; }
 fieldset label { margin-top: 2px; font-weight: 500; font-family: var(--mono); font-size: 0.82rem; }
-.check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
-.check input { width: auto; min-height: 0; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 500; min-height: 44px; margin-top: 4px; }
+.check input { width: 22px; height: 22px; min-height: 0; margin: 0; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-button { font: inherit; font-weight: 600; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; min-height: 40px; cursor: pointer; }
+button { font: inherit; font-weight: 600; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; min-height: 44px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
 button.primary { grid-column: 1 / -1; background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
 button.ghost { background: transparent; min-width: 44px; }
@@ -102,3 +102,32 @@ td:last-child { text-align: right; font-family: var(--mono); }
 .metrics th:first-child, .metrics td:first-child { text-align: left; }
 .bar { height: 10px; border-radius: 5px; background: var(--accent-bg); display: inline-block; vertical-align: middle; }
 [hidden] { display: none !important; }
+
+/* UX audit 2026-11-21: 44 px targets for links (WCAG 2.5.5). */
+nav a, .skip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+fieldset label .hint { font-family: var(--sans); font-weight: 400; }
+/* Compare page: reserve the height of the script-rendered tables (no layout shift). */
+#conformance { min-height: 129px; }
+#perf-note { min-height: 1.5em; }
+#perf { min-height: 485px; }
+#size { min-height: 102px; }
+@media (max-width: 767px) {
+  #conformance { min-height: 162px; }
+  #perf-note { min-height: 4.5em; }
+  #perf { min-height: 787px; }
+  #size { min-height: 139px; }
+}
+/* Playground: the default generator (maze) has three parameters; reserve their rows. */
+#params { min-height: 184px; align-content: start; }
+/* UX polish 2026-11-21: parameters aligned on one baseline, the result panel beside the map on wide screens. */
+fieldset { align-items: center; }
+fieldset label { margin: 0; }
+button.icon { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+@media (min-width: 1280px) {
+  .stage { flex-direction: row; align-items: flex-start; }
+  .canvases { flex: 1 1 auto; min-width: 0; }
+  .canvases figure { flex: 1 1 0; min-width: 0; max-width: 760px; }
+  .cards { flex: 0 0 340px; grid-template-columns: 1fr; }
+  .cards dl { grid-template-columns: 1fr; gap: 2px; }
+  .cards dd + dt { margin-top: 8px; }
+}

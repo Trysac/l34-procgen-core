@@ -1,0 +1,150 @@
+{
+ "date": "2026-11-21",
+ "impl": "wasm-node",
+ "machine": "AMD Ryzen 5 7520U with Radeon Graphics · 14 GB · win32 10.0.26300",
+ "rows": [
+  {
+   "impl": "wasm-node",
+   "generator": "maze.backtracker",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 45.16798134718164,
+   "ns_per_cell_p95": 55.57237808293842,
+   "ms_median": 2.9833,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "maze.prim",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 50.710835894563125,
+   "ns_per_cell_p95": 51.95385244288332,
+   "ms_median": 3.3493999999999997,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "maze.kruskal",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 51.48147587397236,
+   "ns_per_cell_p95": 53.4285151932656,
+   "ms_median": 3.4003,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "maze.wilson",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 66.32045905312722,
+   "ns_per_cell_p95": 122.6665051704038,
+   "ms_median": 4.3804,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "maze.eller",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 49.98258868415873,
+   "ns_per_cell_p95": 50.812275734681826,
+   "ms_median": 3.3013,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "maze.growing_tree",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 79.86797680509925,
+   "ns_per_cell_p95": 83.69543823524958,
+   "ms_median": 5.275200000000001,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "cave.cellular",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 64.62474829293403,
+   "ns_per_cell_p95": 65.85262456660963,
+   "ms_median": 4.2684,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "terrain.fbm",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 133.29952005329378,
+   "ns_per_cell_p95": 141.1119017698981,
+   "ms_median": 8.804300000000001,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "path.td_route",
+   "w": 128,
+   "h": 128,
+   "iterations": 31,
+   "ns_per_cell_median": 78.7353515625,
+   "ns_per_cell_p95": 380.224609375,
+   "ms_median": 1.29,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "dungeon.bsp",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 4.436100470862542,
+   "ns_per_cell_p95": 5.473209284016412,
+   "ms_median": 0.293,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "dungeon.graph",
+   "w": 257,
+   "h": 257,
+   "iterations": 31,
+   "ns_per_cell_median": 4.077275961785947,
+   "ns_per_cell_p95": 4.807037199654801,
+   "ms_median": 0.2693,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "wfc.tiled",
+   "w": 128,
+   "h": 128,
+   "iterations": 31,
+   "ns_per_cell_median": 576.617431640625,
+   "ns_per_cell_p95": 587.53662109375,
+   "ms_median": 9.4473,
+   "size_requested": 257
+  },
+  {
+   "impl": "wasm-node",
+   "generator": "building.floorplan",
+   "w": 32,
+   "h": 32,
+   "iterations": 31,
+   "ns_per_cell_median": 8666.89453125,
+   "ns_per_cell_p95": 9596.2890625,
+   "ms_median": 8.8749,
+   "size_requested": 257
+  }
+ ]
+}

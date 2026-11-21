@@ -158,68 +158,71 @@ void wilson(Maze& m, Pcg32& rng) {
 }
 
 void eller(Maze& m, Pcg32& rng) {
+  // O(w) memory and near-linear time per row: labels are relabelled by first occurrence at the
+  // start of every row (so they stay <= 2*cw) and merges use a union-find over labels. Only the
+  // partition matters for the output (spec 4), so this is draw-for-draw identical to the
+  // replace-all formulation of the spec.
   const int cw = m.cw;
-  std::vector<std::int64_t> set(static_cast<std::size_t>(cw), 0);
-  std::vector<std::uint8_t> down(static_cast<std::size_t>(cw), 0);
-  std::vector<std::int64_t> relabel;
-  std::int64_t next = 1;
+  const std::size_t cap = static_cast<std::size_t>(2 * cw + 2);
+  std::vector<int> set(static_cast<std::size_t>(cw), 0), parent(cap), map(cap), cnt(cap);
+  std::vector<std::uint8_t> down(static_cast<std::size_t>(cw), 0), has_down(cap), seen(cap);
   auto idx = [](int i) { return static_cast<std::size_t>(i); };
+  auto find = [&](int x) {
+    while (parent[idx(x)] != x) {
+      parent[idx(x)] = parent[idx(parent[idx(x)])];
+      x = parent[idx(x)];
+    }
+    return x;
+  };
+  int next = 1;
   for (int j = 0; j < m.ch; ++j) {
     for (int i = 0; i < cw; ++i) {
       m.mark(j * cw + i);
       if (set[idx(i)] == 0) set[idx(i)] = next++;
     }
-    // Relabel by first occurrence.
-    {
-      std::vector<std::int64_t> from, to;
-      std::int64_t used = 0;
-      for (int i = 0; i < cw; ++i) {
-        std::int64_t v = set[idx(i)];
-        std::size_t t = 0;
-        while (t < from.size() && from[t] != v) ++t;
-        if (t == from.size()) { from.push_back(v); to.push_back(++used); }
-        set[idx(i)] = to[t];
-      }
-      next = used + 1;
+    std::fill(map.begin(), map.end(), 0);
+    int used = 0;
+    for (int i = 0; i < cw; ++i) {
+      int& v = map[idx(set[idx(i)])];
+      if (v == 0) v = ++used;
+      set[idx(i)] = v;
     }
-    auto merge = [&](int i) {
-      std::int64_t keep = set[idx(i)], gone = set[idx(i + 1)];
-      for (int x = 0; x < cw; ++x)
-        if (set[idx(x)] == gone) set[idx(x)] = keep;
-    };
-    if (j < m.ch - 1) {
-      for (int i = 0; i + 1 < cw; ++i) {
-        if (set[idx(i)] != set[idx(i + 1)] && rng.bounded(2) == 0) {
-          m.carve(j * cw + i, 1);
-          merge(i);
-        }
+    next = used + 1;
+    for (std::size_t l = 0; l < cap; ++l) parent[l] = static_cast<int>(l);
+    const bool last = j == m.ch - 1;
+    for (int i = 0; i + 1 < cw; ++i) {
+      int a = find(set[idx(i)]), b = find(set[idx(i + 1)]);
+      if (a == b) continue;
+      if (last || rng.bounded(2) == 0) {
+        m.carve(j * cw + i, 1);
+        parent[idx(b)] = a;
       }
-      for (int i = 0; i < cw; ++i) down[idx(i)] = rng.bounded(2) == 0 ? 1 : 0;
-      for (int i = 0; i < cw; ++i) {
-        std::int64_t label = set[idx(i)];
-        bool first = true;
-        for (int x = 0; x < i; ++x)
-          if (set[idx(x)] == label) { first = false; break; }
-        if (!first) continue;
-        std::vector<int> M;
-        bool any = false;
-        for (int x = i; x < cw; ++x)
-          if (set[idx(x)] == label) {
-            M.push_back(x);
-            if (down[idx(x)]) any = true;
-          }
-        if (!any) down[idx(M[rng.bounded(u32(M.size()))])] = 1;
+    }
+    for (int i = 0; i < cw; ++i) set[idx(i)] = find(set[idx(i)]);
+    if (last) break;
+    std::fill(cnt.begin(), cnt.end(), 0);
+    std::fill(has_down.begin(), has_down.end(), 0);
+    std::fill(seen.begin(), seen.end(), 0);
+    for (int i = 0; i < cw; ++i) {
+      down[idx(i)] = rng.bounded(2) == 0 ? 1 : 0;
+      ++cnt[idx(set[idx(i)])];
+      if (down[idx(i)]) has_down[idx(set[idx(i)])] = 1;
+    }
+    for (int i = 0; i < cw; ++i) {
+      int s = set[idx(i)];
+      if (seen[idx(s)]) continue;
+      seen[idx(s)] = 1;
+      if (has_down[idx(s)]) continue;
+      std::uint32_t pick = rng.bounded(static_cast<std::uint32_t>(cnt[idx(s)]));
+      for (int x = i; x < cw; ++x) {
+        if (set[idx(x)] != s) continue;
+        if (pick == 0) { down[idx(x)] = 1; break; }
+        --pick;
       }
-      for (int i = 0; i < cw; ++i) {
-        if (down[idx(i)]) m.carve(j * cw + i, 2);
-        else set[idx(i)] = 0;
-      }
-    } else {
-      for (int i = 0; i + 1 < cw; ++i)
-        if (set[idx(i)] != set[idx(i + 1)]) {
-          m.carve(j * cw + i, 1);
-          merge(i);
-        }
+    }
+    for (int i = 0; i < cw; ++i) {
+      if (down[idx(i)]) m.carve(j * cw + i, 2);
+      else set[idx(i)] = 0;
     }
   }
 }

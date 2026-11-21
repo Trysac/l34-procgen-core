@@ -178,6 +178,7 @@ internal sealed class MazeGenerator : Generator
         var inTree = new bool[n];
         var walk = new int[n];
         var dirs = new int[4];
+        var nb = m.NeighborTable();
         inTree[rng.Below(n)] = true;
         for (int k = 0; k < n; k++)
         {
@@ -185,11 +186,11 @@ internal sealed class MazeGenerator : Generator
             int cur = k;
             while (!inTree[cur])
             {
-                int cnt = 0;
-                for (int d = 0; d < 4; d++) if (m.Neighbor(cur, d) >= 0) dirs[cnt++] = d;
+                int cnt = 0, b = cur * 4;
+                for (int d = 0; d < 4; d++) if (nb[b + d] >= 0) dirs[cnt++] = d;
                 int dd = dirs[rng.Below(cnt)];
                 walk[cur] = dd;
-                cur = m.Neighbor(cur, dd);
+                cur = nb[b + dd];
             }
             cur = k;
             while (!inTree[cur])
@@ -202,11 +203,15 @@ internal sealed class MazeGenerator : Generator
 
     private static void Eller(MazeGrid m, Pcg32 rng)
     {
+        // Labels are relabelled by first occurrence at every row (so they stay <= 2*cw) and merges
+        // use a union-find over labels: only the partition matters for the output (spec §4), so
+        // this is draw-for-draw identical to the replace-all wording, without its O(w²) per row.
         int cw = m.Cw, ch = m.Ch;
         var set = new int[cw];
         var down = new bool[cw];
         int cap = (2 * cw) + 2;
         var map = new int[cap];
+        var parent = new int[cap];
         var cnt = new int[cap];
         var hasDown = new bool[cap];
         var seen = new bool[cap];
@@ -214,7 +219,6 @@ internal sealed class MazeGenerator : Generator
         for (int j = 0; j < ch; j++)
         {
             for (int i = 0; i < cw; i++) if (set[i] == 0) set[i] = next++;
-            // Relabel by first occurrence (memory O(w); never changes the output).
             Array.Clear(map, 0, cap);
             int used = 0;
             for (int i = 0; i < cw; i++)
@@ -223,62 +227,49 @@ internal sealed class MazeGenerator : Generator
                 set[i] = map[set[i]];
             }
             next = used + 1;
-            if (j < ch - 1)
+            for (int l = 0; l < cap; l++) parent[l] = l;
+            bool last = j == ch - 1;
+            for (int i = 0; i < cw - 1; i++)
             {
-                for (int i = 0; i < cw - 1; i++)
+                int a = Find(parent, set[i]), b = Find(parent, set[i + 1]);
+                if (a == b) continue;
+                if (last || rng.Bounded(2) == 0)
                 {
-                    if (set[i] != set[i + 1] && rng.Bounded(2) == 0)
-                    {
-                        m.Carve((j * cw) + i, 1);
-                        Merge(set, set[i + 1], set[i]);
-                    }
-                }
-                Array.Clear(cnt, 0, cap);
-                Array.Clear(hasDown, 0, cap);
-                Array.Clear(seen, 0, cap);
-                for (int i = 0; i < cw; i++)
-                {
-                    down[i] = rng.Bounded(2) == 0;
-                    cnt[set[i]]++;
-                    if (down[i]) hasDown[set[i]] = true;
-                }
-                for (int i = 0; i < cw; i++)
-                {
-                    int s = set[i];
-                    if (seen[s]) continue;
-                    seen[s] = true;
-                    if (hasDown[s]) continue;
-                    int pick = rng.Below(cnt[s]);
-                    for (int x = i; x < cw; x++)
-                    {
-                        if (set[x] != s) continue;
-                        if (pick == 0) { down[x] = true; break; }
-                        pick--;
-                    }
-                }
-                for (int i = 0; i < cw; i++)
-                {
-                    if (down[i]) m.Carve((j * cw) + i, 2);
-                    else set[i] = 0;
+                    m.Carve((j * cw) + i, 1);
+                    parent[b] = a;
                 }
             }
-            else
+            for (int i = 0; i < cw; i++) set[i] = Find(parent, set[i]);
+            if (last) break;
+            Array.Clear(cnt, 0, cap);
+            Array.Clear(hasDown, 0, cap);
+            Array.Clear(seen, 0, cap);
+            for (int i = 0; i < cw; i++)
             {
-                for (int i = 0; i < cw - 1; i++)
+                down[i] = rng.Bounded(2) == 0;
+                cnt[set[i]]++;
+                if (down[i]) hasDown[set[i]] = true;
+            }
+            for (int i = 0; i < cw; i++)
+            {
+                int s = set[i];
+                if (seen[s]) continue;
+                seen[s] = true;
+                if (hasDown[s]) continue;
+                int pick = rng.Below(cnt[s]);
+                for (int x = i; x < cw; x++)
                 {
-                    if (set[i] != set[i + 1])
-                    {
-                        m.Carve((j * cw) + i, 1);
-                        Merge(set, set[i + 1], set[i]);
-                    }
+                    if (set[x] != s) continue;
+                    if (pick == 0) { down[x] = true; break; }
+                    pick--;
                 }
+            }
+            for (int i = 0; i < cw; i++)
+            {
+                if (down[i]) m.Carve((j * cw) + i, 2);
+                else set[i] = 0;
             }
         }
-    }
-
-    private static void Merge(int[] set, int from, int to)
-    {
-        for (int x = 0; x < set.Length; x++) if (set[x] == from) set[x] = to;
     }
 
     private static void GrowingTree(MazeGrid m, Pcg32 rng, int newest, int random)
@@ -388,6 +379,18 @@ internal sealed class MazeGrid
         W = w; H = h; Cw = (w - 1) / 2; Ch = (h - 1) / 2; N = Cw * Ch;
         Tiles = new byte[w * h];
         Conn = new byte[N];
+    }
+
+    private int[]? _nb;
+
+    /// <summary>Neighbour table (4 ints per cell), built once; -1 = outside.</summary>
+    public int[] NeighborTable()
+    {
+        if (_nb is not null) return _nb;
+        var t = new int[N * 4];
+        for (int k = 0; k < N; k++)
+            for (int d = 0; d < 4; d++) t[(k * 4) + d] = Neighbor(k, d);
+        return _nb = t;
     }
 
     public int Neighbor(int k, int d)

@@ -1,0 +1,159 @@
+{
+ "generator": "dungeon.graph",
+ "graph": {
+  "edges": [
+   {
+    "a": 0,
+    "b": 1,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 1,
+    "b": 5,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "kind": "mst",
+    "locked": true
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "kind": "mst",
+    "locked": false
+   }
+  ],
+  "nodes": [
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 0,
+    "tags": [],
+    "w": 7,
+    "x": 1,
+    "y": 29
+   },
+   {
+    "floor": 0,
+    "h": 5,
+    "id": 1,
+    "tags": [],
+    "w": 6,
+    "x": 15,
+    "y": 24
+   },
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 2,
+    "tags": [
+     "key"
+    ],
+    "w": 5,
+    "x": 18,
+    "y": 7
+   },
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 3,
+    "tags": [
+     "treasure"
+    ],
+    "w": 8,
+    "x": 28,
+    "y": 32
+   },
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 4,
+    "tags": [
+     "boss"
+    ],
+    "w": 8,
+    "x": 3,
+    "y": 8
+   },
+   {
+    "floor": 0,
+    "h": 8,
+    "id": 5,
+    "tags": [
+     "start"
+    ],
+    "w": 5,
+    "x": 30,
+    "y": 21
+   }
+  ]
+ },
+ "grid": {
+  "h": 40,
+  "layers": {
+   "tiles": {
+    "data": "/wArAAUBFAAIAQcABQEUABQBFAAIAQcABQEUAAgBCQABAScAAQEnAAEBJwABAScAAQEnAAEBJwABAScAAQEnAAEBJwABAScAAQEJAAUBGQABAQkABQEZAAEBCQAFARQABgEJAAUBFAAGAQkABQEUABQBFAAGAQkABQEUAAYBCQAFAQYABwEKAAEBDQABAQgABwEKAAEBDQABAQgAEgENAAEBCAAHARQACAEgAAgBIAAIASAACAGkAA==",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "wall",
+   "1": "floor"
+  },
+  "w": 40
+ },
+ "markers": [
+  {
+   "kind": "start",
+   "x": 32,
+   "y": 25
+  },
+  {
+   "kind": "boss",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "kind": "key",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "kind": "treasure",
+   "x": 32,
+   "y": 34
+  }
+ ],
+ "params": {
+  "h": 40,
+  "loop_ratio": 15,
+  "max_size": 8,
+  "min_size": 4,
+  "rooms": 6,
+  "w": 40
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "42",
+ "spec_version": "1.0.0",
+ "stats": {
+  "boss_distance": 3,
+  "dead_ends": 3,
+  "edges": 5,
+  "locked_edges": 1,
+  "loops": 0,
+  "mst_edges": 5,
+  "rooms": 6
+ },
+ "status": "ok"
+}

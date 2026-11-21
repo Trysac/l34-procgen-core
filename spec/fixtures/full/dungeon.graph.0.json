@@ -1,0 +1,171 @@
+{
+ "generator": "dungeon.graph",
+ "graph": {
+  "edges": [
+   {
+    "a": 0,
+    "b": 1,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 0,
+    "b": 5,
+    "kind": "mst",
+    "locked": false
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "kind": "loop",
+    "locked": false
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "kind": "mst",
+    "locked": true
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "kind": "loop",
+    "locked": false
+   }
+  ],
+  "nodes": [
+   {
+    "floor": 0,
+    "h": 7,
+    "id": 0,
+    "tags": [],
+    "w": 6,
+    "x": 14,
+    "y": 19
+   },
+   {
+    "floor": 0,
+    "h": 8,
+    "id": 1,
+    "tags": [],
+    "w": 6,
+    "x": 28,
+    "y": 17
+   },
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 2,
+    "tags": [
+     "treasure"
+    ],
+    "w": 8,
+    "x": 13,
+    "y": 8
+   },
+   {
+    "floor": 0,
+    "h": 6,
+    "id": 3,
+    "tags": [
+     "key"
+    ],
+    "w": 7,
+    "x": 14,
+    "y": 30
+   },
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 4,
+    "tags": [
+     "boss"
+    ],
+    "w": 6,
+    "x": 17,
+    "y": 1
+   },
+   {
+    "floor": 0,
+    "h": 8,
+    "id": 5,
+    "tags": [
+     "start"
+    ],
+    "w": 5,
+    "x": 7,
+    "y": 19
+   }
+  ]
+ },
+ "grid": {
+  "h": 40,
+  "layers": {
+   "tiles": {
+    "data": "OQAGASIABgEiAAYBIgAGASUAAQEnAAEBJwABASAACAEgAAgBIAAIASAACAEkAAEBJwABAScAAQEnAAEBJwABAScAAQEKAAYBFwABAQoABgENAAUBAgAGAQgABgENAAUBAgAGAQgABgENAAUBAgAUAQ0AGwENAAUBAgAGAQgABgENAAUBAgAGAQgABgENAAUBAgAGARsABQEFAAEBHwABAQcAAQEfAAEBBwABAR8AAQEHAAEBHwABAQQABwEcAAEBBAAHARwAAQEEAAcBHAAMASEABwEhAAcBswA=",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "wall",
+   "1": "floor"
+  },
+  "w": 40
+ },
+ "markers": [
+  {
+   "kind": "start",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "kind": "boss",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "kind": "key",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "kind": "treasure",
+   "x": 17,
+   "y": 10
+  }
+ ],
+ "params": {
+  "h": 40,
+  "loop_ratio": 15,
+  "max_size": 8,
+  "min_size": 4,
+  "rooms": 6,
+  "w": 40
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "0",
+ "spec_version": "1.0.0",
+ "stats": {
+  "boss_distance": 3,
+  "dead_ends": 1,
+  "edges": 7,
+  "locked_edges": 1,
+  "loops": 2,
+  "mst_edges": 5,
+  "rooms": 6
+ },
+ "status": "ok"
+}

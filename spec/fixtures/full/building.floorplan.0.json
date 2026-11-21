@@ -1,0 +1,775 @@
+{
+ "generator": "building.floorplan",
+ "graph": {
+  "edges": [
+   {
+    "a": 1,
+    "b": 100,
+    "kind": "door"
+   },
+   {
+    "a": 2,
+    "b": 100,
+    "kind": "door"
+   }
+  ],
+  "nodes": [
+   {
+    "floor": 0,
+    "h": 5,
+    "id": 1,
+    "tags": [
+     "living"
+    ],
+    "w": 2,
+    "x": 0,
+    "y": 0
+   },
+   {
+    "floor": 0,
+    "h": 5,
+    "id": 2,
+    "tags": [
+     "storage"
+    ],
+    "w": 3,
+    "x": 3,
+    "y": 0
+   },
+   {
+    "floor": 0,
+    "h": 5,
+    "id": 100,
+    "tags": [
+     "hall"
+    ],
+    "w": 1,
+    "x": 2,
+    "y": 0
+   }
+  ]
+ },
+ "grid": {
+  "h": 5,
+  "layers": {
+   "tiles": {
+    "data": "AgEBAAMCAgEBAAMCAgEBAAMCAgEBAAMCAgEBAAMC",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "circulation",
+   "255": "stairs"
+  },
+  "w": 6
+ },
+ "markers": [
+  {
+   "kind": "entrance",
+   "x": 2,
+   "y": 4
+  }
+ ],
+ "params": {
+  "entrance_side": "S",
+  "floors": 1,
+  "h": 5,
+  "rooms": [
+   {
+    "min_area": 4,
+    "type": "living"
+   },
+   {
+    "min_area": 2,
+    "type": "storage"
+   }
+  ],
+  "w": 6
+ },
+ "placements": [
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 3,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "corner",
+   "rot": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 1,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 1,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 0,
+   "x": 1,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 2,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 0,
+   "x": 2,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 2,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 3,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 0,
+   "x": 3,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 4,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 0,
+   "x": 4,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 5,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 0,
+   "x": 5,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 5,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "corner",
+   "rot": 1,
+   "x": 5,
+   "y": 0
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 0,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 3,
+   "x": 0,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 1,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 1,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 2,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 2,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 3,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 4,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 5,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 1,
+   "x": 5,
+   "y": 1
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 0,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 3,
+   "x": 0,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 1,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 1,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 2,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "door",
+   "rot": 1,
+   "x": 2,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 3,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 4,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 5,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 1,
+   "x": 5,
+   "y": 2
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 0,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 3,
+   "x": 0,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 1,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "door",
+   "rot": 1,
+   "x": 1,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 2,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 2,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 3,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 4,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 5,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 1,
+   "x": 5,
+   "y": 3
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 0,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 2,
+   "x": 0,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 3,
+   "x": 0,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "corner",
+   "rot": 3,
+   "x": 0,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 1,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 1,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 2,
+   "x": 1,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 2,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 2,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "door",
+   "rot": 2,
+   "x": 2,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 3,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall_window",
+   "rot": 2,
+   "x": 3,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 4,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 2,
+   "x": 4,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "floor",
+   "rot": 0,
+   "x": 5,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 1,
+   "x": 5,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "wall",
+   "rot": 2,
+   "x": 5,
+   "y": 4
+  },
+  {
+   "floor": 0,
+   "module": "corner",
+   "rot": 2,
+   "x": 5,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 1,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 2,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 3,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 4,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 5,
+   "y": 0
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 0,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 1,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 2,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 3,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 4,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 5,
+   "y": 1
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 0,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 1,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 2,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 3,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 4,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 5,
+   "y": 2
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 0,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 1,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 2,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 3,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_flat",
+   "rot": 0,
+   "x": 4,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 5,
+   "y": 3
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 0,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 1,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 2,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 3,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 4,
+   "y": 4
+  },
+  {
+   "floor": 1,
+   "module": "roof_edge",
+   "rot": 0,
+   "x": 5,
+   "y": 4
+  }
+ ],
+ "schema": "procgen-result.v1",
+ "seed": "0",
+ "spec_version": "1.0.0",
+ "stats": {
+  "floors_used": 1,
+  "interior_doors": 2,
+  "placements": 96,
+  "rooms": 2,
+  "stairs": 0,
+  "windows": 7
+ },
+ "status": "ok"
+}

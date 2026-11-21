@@ -1,0 +1,24 @@
+pgk - Seedworks procedural generation CLI (spec 1.0.0)
+
+Usage:
+  pgk gen <request.json> [-o <out.json>]
+  pgk gen --generator <id> --seed <u64> [--param <key>=<value>]... [-o <out.json>]
+  pgk hash <result.json>
+  pgk check <fixtures-dir>
+  pgk hashes <requests.jsonl>
+  pgk render <result.json> -o <out.png> [--scale <n>]
+  pgk bench --generator <id> [--size <n>] [--iterations <n>]
+  pgk list
+  pgk --help | --version
+
+`hashes` prints, for each non-empty line of the file (one request per line), the SHA-256 of
+the canonical result followed by a space and its status.
+
+Parameter values are parsed as JSON when valid (31, "L", [1,2]) and taken as strings otherwise.
+
+Exit codes:
+  0  success (gen: status ok)
+  1  check found mismatches, or an input file could not be read or hashed
+  2  usage error
+  3  gen: status contradiction
+  4  gen: status invalid_params

@@ -1,0 +1,59 @@
+{
+ "generator": "terrain.fbm",
+ "graph": {
+  "edges": [],
+  "nodes": []
+ },
+ "grid": {
+  "h": 16,
+  "layers": {
+   "height": {
+    "data": "Ac6KAa2UAZahAY+jAXedAUKJAZt2Adh/AY+MATV/AbJxAWR9AaOOAZWJATt8AXx5AUyMASqTARedAWKiAWefAWmLAUV5ATR5AX98Afl8AR19ATt8AcqAAdp/ATV4Abp+AQCOAeORAc6YATuhAe2gAc2MATt7ARByAQ1sAS96AYGHAVd5AVxwAS50Add0AW+HAZGTAVCXAeudAUqfAWqXASuFATl2Af5uAeBqAcR1ASZ/AblyAShrAfZ2ATqDAVuTAbWcAR2gAfClAb2fAe+PARx/AQtyAQ9sAYVpARNxAUN2AUBrAcVkAbt2AfyKARqVAWilAS6lAUSkAZ2ZAaeHATd4AQluAdlsAWduAQpwAQBuAchnATdmAfFsASp2AVB9ARqyAcmrAcCeAU6KAeRzAVZnARJjAappAalwAQZsAQNiAelfASNjAdZeARZdAT9hAR+/AXa3ATWjARqFAWpqAe9YAbpSAaFfAXNqAUtkAUlXAUxOAWVLAetGAfpEAWZOAVvEAf+9AWaoAauGAc9qAbRTATdJAfFZAWxnAWBgAdlRAa9DAfM7AUc4AR43AYpGAXy8AVOxAaOXAUqAAQxuAb5dATxaAS5jAcBoAaJkAZtYAX5JAb9BAfI+Acs/AbFLAbWxAXSiATuGAcV6AblyATdpAehsAVRuAR9sAYBqASxgAbtPAcRIAbBJAbZQAdtcAYW0AZ6oAT+RAXqBAWhzAfhlASlmAbFwAV93AYpyAZ5kAVZSAcVLAcFTASVkAf56Adi7AYayAVCeAYaIAZ9zAQliAUxeAYhxAeuAAdB5AWdqAYVYAbJTAQJiAXZ5AZGYAY65ATOwAXadAYOJAbd0AcNoAQdoAR1vATh1AcdxAeZpARJgAZBhAXFzATOMAZinAZ6zAeurAWGeAQOQAQ59ARp0AYFwAZFlAbdfARRiAWdmASppAbZyAeWFAaubATSvAbi0AdSyAa6uAcqhAZSMAex+Ab1wAWBYAR9LAQhQAeNcAc5wAdaGAdqZAU+rAWS0",
+    "encoding": "u16le-rle-base64"
+   },
+   "tiles": {
+    "data": "BgMCAgEDAwICAwICBgMGAgEDAwIGAwQCAQMEAgcDCAIHAwkCBwMLAgEEAwMHAgEBAQICAQECAgQCAwECAwECAgYBAgQCAwECAwECAgIBAwABAQIEAgMBAgIBAwIDAQIAAQEBBAIDCAIFAQEEAwMHAgMBAgICBAIDAgIBAQECAQMCAgIBAgIBAwIEAgMKAgIDAQQDAwQCAQEEAgMDAgQDAwICBAEBAgMDAQQ=",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "deep_water",
+   "1": "water",
+   "2": "beach",
+   "3": "grass",
+   "4": "forest",
+   "5": "mountain"
+  },
+  "w": 16
+ },
+ "markers": [],
+ "params": {
+  "bands": [
+   16384,
+   24576,
+   32768,
+   45056,
+   53248
+  ],
+  "h": 16,
+  "octaves": 3,
+  "scale": 8,
+  "w": 16
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "42",
+ "spec_version": "1.0.0",
+ "stats": {
+  "biome_0": 5,
+  "biome_1": 40,
+  "biome_2": 116,
+  "biome_3": 78,
+  "biome_4": 17,
+  "biome_5": 0,
+  "max_height": 50267,
+  "mean_height": 31427,
+  "min_height": 14110
+ },
+ "status": "ok"
+}

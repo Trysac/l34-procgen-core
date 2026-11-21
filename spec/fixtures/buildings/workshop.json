@@ -1,0 +1,25 @@
+{
+ "name": "workshop",
+ "w": 12,
+ "h": 8,
+ "floors": 1,
+ "entrance_side": "W",
+ "rooms": [
+  {
+   "type": "workshop",
+   "min_area": 24
+  },
+  {
+   "type": "storage",
+   "min_area": 8
+  },
+  {
+   "type": "office",
+   "min_area": 6
+  },
+  {
+   "type": "bath",
+   "min_area": 2
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Zig as a clang/libc++ C++20 toolchain (project-local, see tools/env.sh).
+set(_zig_dir "${CMAKE_CURRENT_LIST_DIR}")
+if(CMAKE_HOST_WIN32)
+  set(CMAKE_C_COMPILER   "${_zig_dir}/zig-cc.cmd")
+  set(CMAKE_CXX_COMPILER "${_zig_dir}/zig-cxx.cmd")
+  set(CMAKE_AR           "${_zig_dir}/zig-ar.cmd" CACHE FILEPATH "" FORCE)
+  set(CMAKE_RANLIB       "${_zig_dir}/zig-ranlib.cmd" CACHE FILEPATH "" FORCE)
+else()
+  set(CMAKE_C_COMPILER   "${_zig_dir}/zig-cc.sh")
+  set(CMAKE_CXX_COMPILER "${_zig_dir}/zig-cxx.sh")
+  set(CMAKE_AR           "${_zig_dir}/zig-ar.sh" CACHE FILEPATH "" FORCE)
+  set(CMAKE_RANLIB       "${_zig_dir}/zig-ranlib.sh" CACHE FILEPATH "" FORCE)
+endif()

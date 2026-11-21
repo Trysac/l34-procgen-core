@@ -80,7 +80,7 @@ const steps = {
     const testExe = join(root, "csharp", "tests", "Seedworks.Tests", "bin", "Release", "net10.0", "Seedworks.Tests" + exe);
     const covDir = join(root, "csharp", "TestResults");
     rmSync(covDir, { recursive: true, force: true });
-    const r = sh(testExe, ["--coverage", "--coverage-output-format", "cobertura", "--coverage-output", "coverage.cobertura.xml", "--results-directory", covDir, "--report-trx"], { capture: true });
+    const r = sh(testExe, ["--coverage", "--coverage-output-format", "cobertura", "--coverage-output", "coverage.cobertura.xml", "--results-directory", covDir], { capture: true });
     process.stdout.write(r.out.split("\n").slice(-12).join("\n"));
     const m = /total:\s*(\d+)[\s\S]*?(?:con errores|failed):\s*(\d+)/i.exec(r.out) ?? /(?:con errores|failed):\s*(\d+)[\s\S]*?(?:correcto|succeeded):\s*(\d+)/i.exec(r.out);
     let total = 0, failed = 0;
@@ -104,7 +104,8 @@ const steps = {
   "test-cpp": () => {
     const r = sh("ctest", ["--test-dir", "cpp/build", "-j", "2", "--output-on-failure"], { capture: true });
     process.stdout.write(r.out.split("\n").slice(-8).join("\n"));
-    const m = /(\d+)% tests passed, (\d+) tests failed out of (\d+)/.exec(r.out);
+    const m = /(\d+)% tests passed, (\d+) tests failed out of (\d+)/.exec(r.out)
+      ?? (() => { const a = /100% tests passed out of (\d+)/.exec(r.out); return a ? [a[0], "100", "0", a[1]] : null; })();
     if (m) { tests.total += +m[3]; tests.failed += +m[2]; }
     return { ok: r.code === 0, detail: m ? `${m[3]} ctest cases, ${m[2]} failed` : "" };
   },

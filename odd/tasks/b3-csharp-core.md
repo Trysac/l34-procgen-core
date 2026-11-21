@@ -1,8 +1,8 @@
 # B3 — C# core
 
 Objective: the 13 generators in C# (netstandard2.1 + net10.0) with pgk, tests and NuGet metadata.
-Branch: `feat/csharp-core`
-Delivery: merge to main after make ci
+Branch: `main`
+Delivery: merged to main (3799acb)
 Runner: `node tools/task.mjs test`
 
 ## Specs
@@ -20,4 +20,6 @@ Runner: `node tools/task.mjs test`
 | T5 | pgk CLI (gen, hash, check, hashes, render, bench, list) | S1, S2 | inline | done | 77b0945 |
 | T6 | Unit, property (FsCheck) and golden tests | S3 | inline | done (329 tests, 96.8 % lines) | 77b0945 |
 | T7 | NuGet package metadata (Trysac.Seedworks) | S2 | inline | done | 3eca989 |
+| T9 | Fixes from the crossdiff findings F2-F4 | S1 | inline | done (334 tests) | e61f0a5 |
+| T10 | Allocation and serialisation performance | S2 | inline | done | 6c03824 |
 | T8 | Publish to NuGet.org | S2 | user | needs-miguel (NuGet API key; docs/handoff/miguel-checklist.md item 1) | |

@@ -10,7 +10,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 23401 --strictPort",
     "types": "node scripts/gen-types.mjs",
     "check": "npm run types && tsc --noEmit",
-    "test": "vitest run --maxWorkers=2 --minWorkers=1",
+    "test": "vitest run --maxWorkers=2",
     "e2e": "playwright test --workers=1"
   },
   "devDependencies": {

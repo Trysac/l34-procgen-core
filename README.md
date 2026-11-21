@@ -89,7 +89,7 @@ File.WriteAllText("maze.json", result.Json);
 
 int main() {
     auto r = sw::generate(R"({"schema":"procgen-request.v1","generator":"maze.wilson","seed":"42","params":{"w":31,"h":31}})");
-    std::cout << r.status << " " << sw::hash_canonical(r.json) << "\n";
+    std::cout << sw::status_name(r.status) << " " << sw::sha256_hex(r.json) << "\n";
 }
 ```
 Install: NuGet `Trysac.Seedworks` (publish pending) or CMake `FetchContent` with

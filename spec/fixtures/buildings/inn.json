@@ -1,0 +1,57 @@
+{
+ "name": "inn",
+ "w": 16,
+ "h": 12,
+ "floors": 3,
+ "entrance_side": "E",
+ "rooms": [
+  {
+   "type": "common",
+   "min_area": 30
+  },
+  {
+   "type": "kitchen",
+   "min_area": 12
+  },
+  {
+   "type": "storage",
+   "min_area": 8
+  },
+  {
+   "type": "dining",
+   "min_area": 20
+  },
+  {
+   "type": "bedroom",
+   "min_area": 10
+  },
+  {
+   "type": "bedroom",
+   "min_area": 10
+  },
+  {
+   "type": "bedroom",
+   "min_area": 10
+  },
+  {
+   "type": "bedroom",
+   "min_area": 10
+  },
+  {
+   "type": "bath",
+   "min_area": 6
+  },
+  {
+   "type": "bedroom",
+   "min_area": 12
+  },
+  {
+   "type": "bedroom",
+   "min_area": 12
+  },
+  {
+   "type": "bath",
+   "min_area": 6
+  }
+ ]
+}

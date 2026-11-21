@@ -1,0 +1,29 @@
+{
+ "name": "watchtower",
+ "w": 5,
+ "h": 5,
+ "floors": 4,
+ "entrance_side": "N",
+ "rooms": [
+  {
+   "type": "guard",
+   "min_area": 4
+  },
+  {
+   "type": "storage",
+   "min_area": 2
+  },
+  {
+   "type": "bedroom",
+   "min_area": 4
+  },
+  {
+   "type": "guard",
+   "min_area": 4
+  },
+  {
+   "type": "lookout",
+   "min_area": 6
+  }
+ ]
+}

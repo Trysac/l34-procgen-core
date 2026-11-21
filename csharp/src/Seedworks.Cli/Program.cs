@@ -46,6 +46,7 @@ public static class Program
             case "gen": return Gen(rest, stdout, stderr);
             case "hash": return Hash(rest, stdout, stderr);
             case "check": return Check(rest, stdout, stderr);
+            case "hashes": return Hashes(rest, stdout, stderr);
             case "render": return Render(rest, stdout, stderr);
             case "bench": return Bench(rest, stdout, stderr);
             case "list": foreach (var id in Procgen.GeneratorIds) stdout.WriteLine(id); return 0;
@@ -149,6 +150,30 @@ public static class Program
         }
         stdout.WriteLine($"golden: {pass}/{pass + fail} passed");
         return fail == 0 ? 0 : 1;
+    }
+
+    private static int Hashes(string[] a, TextWriter stdout, TextWriter stderr)
+    {
+        if (a.Length != 1) return Usage(stderr, "hashes needs a requests file");
+        byte[] all = File.ReadAllBytes(a[0]);
+        var sb = new StringBuilder();
+        int start = 0;
+        for (int i = 0; i <= all.Length; i++)
+        {
+            if (i < all.Length && all[i] != (byte)'\n') continue;
+            int end = i;
+            if (end > start && all[end - 1] == (byte)'\r') end--;
+            if (end > start)
+            {
+                var line = new byte[end - start];
+                Array.Copy(all, start, line, 0, line.Length);
+                var r = Procgen.Generate(line);
+                sb.Append(r.Hash).Append(' ').Append(r.Status).Append('\n');
+            }
+            start = i + 1;
+        }
+        stdout.Write(sb.ToString());
+        return 0;
     }
 
     private static int Bench(string[] a, TextWriter stdout, TextWriter stderr)

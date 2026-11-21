@@ -1,0 +1,225 @@
+{
+ "schema": "devlog.v1",
+ "type": "ci",
+ "at": "2026-11-21T00:12:22-05:00",
+ "branch": "main",
+ "sha": "3ac9ff5",
+ "target": "ci",
+ "conclusion": "success",
+ "minutes": 1.58,
+ "failed_step": null,
+ "tests_total": 388,
+ "tests_failed": 0,
+ "steps": [
+  {
+   "name": "build-cs",
+   "ok": true,
+   "skipped": false,
+   "seconds": 12.7
+  },
+  {
+   "name": "format-cs",
+   "ok": true,
+   "skipped": false,
+   "seconds": 9.6
+  },
+  {
+   "name": "test-cs",
+   "ok": true,
+   "skipped": false,
+   "seconds": 23.5
+  },
+  {
+   "name": "golden-cs",
+   "ok": true,
+   "skipped": false,
+   "seconds": 5.1
+  },
+  {
+   "name": "build-cpp",
+   "ok": true,
+   "skipped": false,
+   "seconds": 2.1
+  },
+  {
+   "name": "test-cpp",
+   "ok": true,
+   "skipped": false,
+   "seconds": 4
+  },
+  {
+   "name": "golden-cpp",
+   "ok": true,
+   "skipped": false,
+   "seconds": 3.4
+  },
+  {
+   "name": "crossdiff",
+   "ok": true,
+   "skipped": false,
+   "seconds": 11.6
+  },
+  {
+   "name": "golden-wasm",
+   "ok": true,
+   "skipped": false,
+   "seconds": 4.2
+  },
+  {
+   "name": "schemas",
+   "ok": true,
+   "skipped": false,
+   "seconds": 0.8
+  },
+  {
+   "name": "manifest",
+   "ok": true,
+   "skipped": false,
+   "seconds": 0.6
+  },
+  {
+   "name": "devlog",
+   "ok": true,
+   "skipped": false,
+   "seconds": 0.4
+  },
+  {
+   "name": "web-check",
+   "ok": true,
+   "skipped": false,
+   "seconds": 2.3
+  },
+  {
+   "name": "web-test",
+   "ok": true,
+   "skipped": false,
+   "seconds": 1.9
+  },
+  {
+   "name": "gitleaks",
+   "ok": true,
+   "skipped": false,
+   "seconds": 1
+  },
+  {
+   "name": "audit-deps",
+   "ok": true,
+   "skipped": false,
+   "seconds": 11.2
+  }
+ ],
+ "details": [
+  {
+   "name": "build-cs",
+   "ok": true,
+   "skipped": false,
+   "ms": 12673,
+   "detail": ""
+  },
+  {
+   "name": "format-cs",
+   "ok": true,
+   "skipped": false,
+   "ms": 9649,
+   "detail": ""
+  },
+  {
+   "name": "test-cs",
+   "ok": true,
+   "skipped": false,
+   "ms": 23476,
+   "detail": "342 tests, 0 failed, line coverage Seedworks 96.2 % (gate ≥ 90 %)"
+  },
+  {
+   "name": "golden-cs",
+   "ok": true,
+   "skipped": false,
+   "ms": 5100,
+   "detail": "golden: 260/260 passed"
+  },
+  {
+   "name": "build-cpp",
+   "ok": true,
+   "skipped": false,
+   "ms": 2134,
+   "detail": ""
+  },
+  {
+   "name": "test-cpp",
+   "ok": true,
+   "skipped": false,
+   "ms": 4011,
+   "detail": "35 ctest cases, 0 failed"
+  },
+  {
+   "name": "golden-cpp",
+   "ok": true,
+   "skipped": false,
+   "ms": 3403,
+   "detail": "golden: 260/260 passed"
+  },
+  {
+   "name": "crossdiff",
+   "ok": true,
+   "skipped": false,
+   "ms": 11622,
+   "detail": "10013 requests, 0 disagreements"
+  },
+  {
+   "name": "golden-wasm",
+   "ok": true,
+   "skipped": false,
+   "ms": 4205,
+   "detail": "golden (wasm, 4.1 s): 260/260 passed"
+  },
+  {
+   "name": "schemas",
+   "ok": true,
+   "skipped": false,
+   "ms": 769,
+   "detail": "schemas: 315/315 documents valid"
+  },
+  {
+   "name": "manifest",
+   "ok": true,
+   "skipped": false,
+   "ms": 621,
+   "detail": "portfolio.yaml: valid"
+  },
+  {
+   "name": "devlog",
+   "ok": true,
+   "skipped": false,
+   "ms": 426,
+   "detail": "devlog: ok"
+  },
+  {
+   "name": "web-check",
+   "ok": true,
+   "skipped": false,
+   "ms": 2345,
+   "detail": ""
+  },
+  {
+   "name": "web-test",
+   "ok": true,
+   "skipped": false,
+   "ms": 1863,
+   "detail": "11 vitest cases"
+  },
+  {
+   "name": "gitleaks",
+   "ok": true,
+   "skipped": false,
+   "ms": 988,
+   "detail": ""
+  },
+  {
+   "name": "audit-deps",
+   "ok": true,
+   "skipped": false,
+   "ms": 11249,
+   "detail": "NuGet: 0 vulnerable, npm: 0 high"
+  }
+ ]
+}

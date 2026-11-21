@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.1;net10.0</TargetFrameworks>
     <RootNamespace>Seedworks</RootNamespace>
-    <PackageId>Seedworks</PackageId>
+    <PackageId>Trysac.Seedworks</PackageId>
     <Description>Deterministic procedural generation core: 13 generators (mazes, caves, terrain, TD routes, dungeons, WFC, floorplans) with bit-identical output across C#, C++ and WebAssembly.</Description>
     <PackageTags>procedural-generation;gamedev;maze;dungeon;wfc;deterministic;unity</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

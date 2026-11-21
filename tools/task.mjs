@@ -27,6 +27,7 @@ Object.assign(env, {
   DOTNET_CLI_HOME: join(tools, "dotnet-home"), NUGET_PACKAGES: join(tools, "nuget"),
   ZIG_GLOBAL_CACHE_DIR: join(tools, "zig-cache"), ZIG_LOCAL_CACHE_DIR: join(tools, "zig-cache"),
   MSBUILDDISABLENODEREUSE: "1", DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: "1", UseSharedCompilation: "false",
+  PLAYWRIGHT_BROWSERS_PATH: join(tools, "ms-playwright"),
 });
 
 const CS_PGK = join(root, "csharp", "src", "Seedworks.Cli", "bin", "Release", "net10.0", "pgk" + exe);

@@ -8,3 +8,4 @@ export NUGET_PACKAGES="$_root/.tools/nuget"
 export ZIG_GLOBAL_CACHE_DIR="$_root/.tools/zig-cache"
 export ZIG_LOCAL_CACHE_DIR="$_root/.tools/zig-cache"
 export MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 UseSharedCompilation=false
+export PLAYWRIGHT_BROWSERS_PATH="$_root/.tools/ms-playwright"

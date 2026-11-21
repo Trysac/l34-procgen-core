@@ -7,7 +7,7 @@
   --border: #d4d0c6;
   --accent: #8a5a00;
   --accent-ink: #ffffff;
-  --accent-bg: #b07400;
+  --accent-bg: #8a5a00;
   --ok: #1f7a4d;
   --bad: #b3261e;
   --focus: #1f5fbf;
@@ -101,3 +101,4 @@ td:last-child { text-align: right; font-family: var(--mono); }
 .metrics th, .metrics td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .metrics th:first-child, .metrics td:first-child { text-align: left; }
 .bar { height: 10px; border-radius: 5px; background: var(--accent-bg); display: inline-block; vertical-align: middle; }
+[hidden] { display: none !important; }

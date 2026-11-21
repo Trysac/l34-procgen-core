@@ -285,6 +285,12 @@ const targets = {
       if (m) tests.total += +m[1];
       return { ok: r.code === 0, detail: m ? `${m[1]} passed` : "" };
     });
+    step("lighthouse", () => {
+      const r = sh("node", ["tools/lighthouse.mjs"], { capture: true });
+      process.stdout.write(r.out + r.err);
+      return { ok: r.code === 0, detail: r.out.trim().split("
+").pop() };
+    });
     const code = record("e2e", t0);
     saveEvidence("e2e");
     return code;

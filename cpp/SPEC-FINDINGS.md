@@ -7,7 +7,15 @@ the spec text did not decide the output on its own and the C++ choice happened t
 Golden fixtures proposed by C# (`spec/fixtures/golden.jsonl`, 260 cases): **260/260 match** on the
 first C++ build. Differential run: 272 `gen` cases (stdout bytes + exit code), `hashes` over 271
 lines, 5000 random requests via `hashes`: 0 generator mismatches; the 2 remaining CLI-level
-differences are F2 and F3 below.
+differences were F2 and F3 below.
+
+**Final status (after the coordinator applied F1-F4 to C# and to the spec text):** re-run of
+`compare_with_csharp.py --fuzz 5000` against the rebuilt C# CLI: 272 `gen` cases, `hashes` over
+271 lines and 5000 random requests -> **0 mismatches**; 10 extra `--param` CLI edge cases -> 0
+differences; golden 260/260 natively and 260/260 through the WASM module. `spec/ALGORITHMS.md`
+and `spec/cli-help.txt` were re-synced from the main checkout; no C++ output changed except the
+CLI rule "JSON with any non-integer number anywhere -> string" (C++ first only checked a
+top-level number).
 
 ## Discrepancies with the C# implementation
 

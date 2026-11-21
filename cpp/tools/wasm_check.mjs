@@ -2,13 +2,14 @@
 // Usage: node cpp/tools/wasm_check.mjs [--wasi] [generator] [seed]
 //   default: inert WASI stubs (every call returns ENOSYS=52, args/environ sizes = 0), as the web
 //            playground provides; --wasi: node:wasi preview1.
+//   --golden: also run every case of spec/fixtures/golden.jsonl through the module.
 // Prints the import list, then "<generator> <seed> <sha256-of-result> <status>".
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { WASI } from 'node:wasi';
 
 const args = process.argv.slice(2);
 const useWasi = args.includes('--wasi');
+const golden = args.includes('--golden');
 const [generator = 'maze.wilson', seed = '42'] = args.filter((a) => !a.startsWith('--'));
 const url = new URL('../build-wasm/seedworks.wasm', import.meta.url);
 const module = await WebAssembly.compile(await readFile(url));
@@ -17,6 +18,7 @@ let memory;
 let imports;
 let wasi;
 if (useWasi) {
+  const { WASI } = await import('node:wasi');
   wasi = new WASI({ version: 'preview1', args: [], env: {} });
   imports = wasi.getImportObject();
 } else {
@@ -65,3 +67,20 @@ const viaWasm = call(ex.sw_hash, result);
 if (viaWasm !== sha) throw new Error(`sw_hash ${viaWasm} != node sha256 ${sha}`);
 if (call(ex.sw_hash, '{"a":1.5}') !== '') throw new Error('sw_hash must return "" for non-integers');
 console.log(`${generator} ${seed} ${sha} ${JSON.parse(result).status}`);
+
+if (golden) {
+  const text = await readFile(new URL('../../spec/fixtures/golden.jsonl', import.meta.url), 'utf8');
+  const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
+    : v !== null && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}`
+    : JSON.stringify(v);
+  let pass = 0, total = 0;
+  const NL = String.fromCharCode(10), CR = String.fromCharCode(13);
+  for (const line of text.split(NL).map((l) => (l.endsWith(CR) ? l.slice(0, -1) : l)).filter(Boolean)) {
+    const c = JSON.parse(line);
+    total++;
+    const h = createHash('sha256').update(call(ex.sw_generate, canon(c.request))).digest('hex');
+    if (h === c.hash) pass++; else console.log(`FAIL ${c.id}`);
+  }
+  console.log(`golden (wasm): ${pass}/${total} passed`);
+  if (pass !== total) process.exitCode = 1;
+}

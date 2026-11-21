@@ -28,6 +28,13 @@ evidence:
   - { kind: eval, source: evidence/2026-11-21/eval-summary.json, date: '2026-11-21' }
   - { kind: lighthouse, source: evidence/2026-11-21/lighthouse-playground.json, date: '2026-11-21' }
   - { kind: other, source: bench/results/latest.json, date: '2026-11-21' }
+media:
+  cover: docs/img/preview.png
+  gallery:
+    - docs/img/playground-desktop-dark.png
+    - docs/img/playground-mobile-light.png
+    - docs/img/playground-mobile-dark.png
+    - docs/img/compare-dark.png
 highlights: [determinism, cross-language, property-testing, webassembly]
 learnings:
   - A draw-by-draw normative spec let an independent agent implement C++ from text alone.

@@ -51,8 +51,14 @@ public static class Canonical
                 sb.Append(']');
                 break;
             case JsonKind.Object:
-                var members = new List<KeyValuePair<string, JsonValue>>(v.Members!);
-                members.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
+                var members = v.Members!;
+                bool sorted = true;
+                for (int i = 1; i < members.Count && sorted; i++) sorted = string.CompareOrdinal(members[i - 1].Key, members[i].Key) < 0;
+                if (!sorted)
+                {
+                    members = new List<KeyValuePair<string, JsonValue>>(members);
+                    members.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
+                }
                 sb.Append('{');
                 for (int i = 0; i < members.Count; i++)
                 {
@@ -69,6 +75,17 @@ public static class Canonical
     private static void WriteString(StringBuilder sb, string s)
     {
         sb.Append('"');
+        bool plain = true;
+        foreach (char c in s)
+        {
+            if (c < 0x20 || c == '"' || c == '\\') { plain = false; break; }
+        }
+        if (plain)
+        {
+            // Fast path: base64 layers are hundreds of KB with nothing to escape.
+            sb.Append(s).Append('"');
+            return;
+        }
         foreach (char c in s)
         {
             switch (c)

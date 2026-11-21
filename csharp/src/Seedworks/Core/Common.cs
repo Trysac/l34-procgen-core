@@ -16,51 +16,60 @@ internal static class Dir
 /// <summary>Layer encodings of spec §3.2.</summary>
 internal static class Rle
 {
+    // Two passes (size, then fill) so the encoder allocates exactly one byte array.
     public static string U8(byte[] cells)
     {
-        var bytes = new List<byte>(256);
-        int n = cells.Length;
-        int i = 0;
-        while (i < n)
+        int n = cells.Length, chunks = 0;
+        for (int i = 0; i < n;)
+        {
+            int j = i + 1;
+            while (j < n && cells[j] == cells[i]) j++;
+            chunks += ((j - i) + 254) / 255;
+            i = j;
+        }
+        var bytes = new byte[chunks * 2];
+        int o = 0;
+        for (int i = 0; i < n;)
         {
             byte v = cells[i];
-            int j = i;
+            int j = i + 1;
             while (j < n && cells[j] == v) j++;
-            int run = j - i;
-            while (run > 0)
+            for (int run = j - i; run > 0; run -= 255)
             {
-                int c = run > 255 ? 255 : run;
-                bytes.Add((byte)c);
-                bytes.Add(v);
-                run -= c;
+                bytes[o++] = (byte)(run > 255 ? 255 : run);
+                bytes[o++] = v;
             }
             i = j;
         }
-        return Convert.ToBase64String(bytes.ToArray());
+        return Convert.ToBase64String(bytes);
     }
 
     public static string U16(ushort[] cells)
     {
-        var bytes = new List<byte>(256);
-        int n = cells.Length;
-        int i = 0;
-        while (i < n)
+        int n = cells.Length, chunks = 0;
+        for (int i = 0; i < n;)
+        {
+            int j = i + 1;
+            while (j < n && cells[j] == cells[i]) j++;
+            chunks += ((j - i) + 254) / 255;
+            i = j;
+        }
+        var bytes = new byte[chunks * 3];
+        int o = 0;
+        for (int i = 0; i < n;)
         {
             ushort v = cells[i];
-            int j = i;
+            int j = i + 1;
             while (j < n && cells[j] == v) j++;
-            int run = j - i;
-            while (run > 0)
+            for (int run = j - i; run > 0; run -= 255)
             {
-                int c = run > 255 ? 255 : run;
-                bytes.Add((byte)c);
-                bytes.Add((byte)(v & 0xFF));
-                bytes.Add((byte)(v >> 8));
-                run -= c;
+                bytes[o++] = (byte)(run > 255 ? 255 : run);
+                bytes[o++] = (byte)(v & 0xFF);
+                bytes[o++] = (byte)(v >> 8);
             }
             i = j;
         }
-        return Convert.ToBase64String(bytes.ToArray());
+        return Convert.ToBase64String(bytes);
     }
 }
 
@@ -225,7 +234,8 @@ internal sealed class Result
         });
         foreach (var p in sortedP)
         {
-            placements.Add(JsonValue.NewObject().Set("module", ModuleNames[p.Module]).Set("x", p.X).Set("y", p.Y).Set("floor", p.Floor).Set("rot", p.Rot));
+            // Keys inserted in canonical order so the writer does not need to sort them.
+            placements.Add(JsonValue.NewObject().Set("floor", p.Floor).Set("module", ModuleNames[p.Module]).Set("rot", p.Rot).Set("x", p.X).Set("y", p.Y));
         }
         return JsonValue.NewObject()
             .Set("schema", "procgen-result.v1")

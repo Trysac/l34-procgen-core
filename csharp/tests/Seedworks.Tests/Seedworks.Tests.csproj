@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CA1062;CA1305;CA1307;CA1310;CA1707;CA1515;CA1859;CA1861;CA2007;CA1031;CA1502;CA1505;CA1506;CA1822</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="*" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="*" />
+    <PackageReference Include="FsCheck.Xunit.v3" Version="*" />
+    <PackageReference Include="coverlet.collector" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Seedworks/Seedworks.csproj" />
+    <ProjectReference Include="../../src/Seedworks.Cli/Seedworks.Cli.csproj" />
+  </ItemGroup>
+</Project>

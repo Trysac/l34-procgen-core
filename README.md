@@ -11,6 +11,12 @@
 [Generators](docs/generators/README.md) · [Determinism contract](docs/determinism.md) ·
 [C# vs C++ vs WASM](web/compare.html)
 
+![Seedworks playground: terrain.fbm with its hash and stats](docs/img/preview.png)
+
+<img src="docs/img/playground-desktop-dark.png" alt="Playground, dark theme, dungeon.graph" width="49%"> <img src="docs/img/compare-dark.png" alt="C# vs C++ vs WebAssembly comparison page" width="49%">
+
+<img src="docs/img/playground-mobile-light.png" alt="Playground on a phone, light theme" width="24%"> <img src="docs/img/playground-mobile-dark.png" alt="Playground on a phone, dark theme" width="24%">
+
 | ![maze.wilson](docs/img/maze.wilson.png) | ![dungeon.graph](docs/img/dungeon.graph.png) | ![terrain.fbm](docs/img/terrain.fbm.png) | ![wfc.tiled](docs/img/wfc.tiled.png) |
 |---|---|---|---|
 | `maze.wilson` | `dungeon.graph` | `terrain.fbm` | `wfc.tiled` (pipes) |

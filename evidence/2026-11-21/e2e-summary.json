@@ -1,12 +1,12 @@
 {
  "schema": "devlog.v1",
  "type": "ci",
- "at": "2026-11-21T00:09:24-05:00",
+ "at": "2026-11-21T12:05:22-05:00",
  "branch": "main",
- "sha": "4d2c5ee",
+ "sha": "521a64a",
  "target": "e2e",
  "conclusion": "success",
- "minutes": 1.05,
+ "minutes": 1.1,
  "failed_step": null,
  "tests_total": 9,
  "tests_failed": 0,
@@ -21,7 +21,7 @@
    "name": "golden-wasm",
    "ok": true,
    "skipped": false,
-   "seconds": 4.2
+   "seconds": 4.3
   },
   {
    "name": "web-build",
@@ -33,13 +33,13 @@
    "name": "playwright-smoke",
    "ok": true,
    "skipped": false,
-   "seconds": 12.6
+   "seconds": 13.9
   },
   {
    "name": "lighthouse",
    "ok": true,
    "skipped": false,
-   "seconds": 42.6
+   "seconds": 43.7
   }
  ],
  "details": [
@@ -47,35 +47,35 @@
    "name": "wasm-build",
    "ok": true,
    "skipped": false,
-   "ms": 753,
+   "ms": 841,
    "detail": ""
   },
   {
    "name": "golden-wasm",
    "ok": true,
    "skipped": false,
-   "ms": 4223,
-   "detail": "golden (wasm, 4.1 s): 260/260 passed"
+   "ms": 4303,
+   "detail": "golden (wasm, 4.2 s): 260/260 passed"
   },
   {
    "name": "web-build",
    "ok": true,
    "skipped": false,
-   "ms": 2906,
+   "ms": 2946,
    "detail": ""
   },
   {
    "name": "playwright-smoke",
    "ok": true,
    "skipped": false,
-   "ms": 12606,
+   "ms": 13894,
    "detail": "9 passed"
   },
   {
    "name": "lighthouse",
    "ok": true,
    "skipped": false,
-   "ms": 42595,
+   "ms": 43719,
    "detail": "lighthouse: worst category 100 (gate ≥ 95)"
   }
  ]

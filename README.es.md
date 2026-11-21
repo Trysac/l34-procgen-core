@@ -5,6 +5,12 @@
 [Read in English](README.md) · [Generadores](docs/generators/README.md) ·
 [Contrato de determinismo](docs/determinism.md) · [Guía de usuario](docs/user-guide/README.md)
 
+![Playground de Seedworks: terrain.fbm con su hash y estadísticas](docs/img/preview.png)
+
+<img src="docs/img/playground-desktop-dark.png" alt="Playground, tema oscuro, dungeon.graph" width="49%"> <img src="docs/img/compare-dark.png" alt="Página de comparación C# vs C++ vs WebAssembly" width="49%">
+
+<img src="docs/img/playground-mobile-light.png" alt="Playground en el móvil, tema claro" width="24%"> <img src="docs/img/playground-mobile-dark.png" alt="Playground en el móvil, tema oscuro" width="24%">
+
 ## El problema
 Una semilla es una promesa: *escribe 404 y tendrás esta mazmorra*. La promesa se rompe en cuanto
 el mapa se genera en más de un sitio —el cliente de Unity, el servidor en C++, una vista web—

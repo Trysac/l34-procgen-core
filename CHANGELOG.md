@@ -3,6 +3,19 @@
 All notable changes. Format: Keep a Changelog; versions: SemVer. The **spec version** (output
 compatibility) is tracked separately in `spec/ALGORITHMS.md`.
 
+## [1.0.1] — 2026-11-21
+UI/UX audit of the playground ([report](docs/reviews/ux-audit-2026-11-21.md)). Spec, generators
+and golden hashes unchanged.
+### Fixed
+- Theme button name matches its text; the comparison table is a focusable region at phone width;
+  e2e axe now includes `wcag21a` and a 375 px pass.
+- Invalid seeds and parameters say what is wrong in the status line; ranges are visible in labels.
+- No layout shift (CLS 0) on both pages; the saved theme applies before the first paint.
+- 44 px targets for links, fields and buttons.
+### Changed
+- Result panel beside the map from 1280 px; line icon for the random seed; scroll to the result
+  after Generate on phones; Hub cover and gallery in `portfolio.yaml`; README captures.
+
 ## [1.0.0] — 2026-11-21
 ### Added
 - Normative algorithm spec 1.0.0 (`spec/ALGORITHMS.md`), JSON Schemas for request and result,

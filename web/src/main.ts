@@ -78,6 +78,12 @@ function buildParams(values: Record<string, unknown>) {
     const label = document.createElement("label");
     label.htmlFor = id;
     label.textContent = spec.name;
+    if (spec.kind === "int" && spec.min !== undefined && spec.max !== undefined) {
+      const hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = ` ${spec.min}–${spec.max}${spec.odd ? ", odd" : ""}`;
+      label.append(hint);
+    }
     let input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
     const v = values[spec.name];
     if (spec.kind === "int") {
@@ -88,7 +94,6 @@ function buildParams(values: Record<string, unknown>) {
       i.step = spec.odd ? "2" : "1";
       i.placeholder = "default";
       i.value = typeof v === "number" ? String(v) : "";
-      i.title = `${spec.min}–${spec.max}${spec.odd ? ", odd" : ""}`;
       input = i;
     } else if (spec.kind === "enum") {
       const s = document.createElement("select");
@@ -153,7 +158,7 @@ async function generate() {
     history.replaceState(null, "", stateToQuery(s));
     floor = 0;
     if (result.status === "invalid_params") {
-      setStatus("invalid_params: " + result.errors.map((e) => `${e.param} (${e.code})`).join(", "), true);
+      setStatus("Some parameters are not valid: " + result.errors.map((e) => `${e.param} (${e.code})`).join(", ") + ". Fix them and generate again.", true);
     } else {
       setStatus(`${result.status} · ${r1.ms.toFixed(1)} ms in WebAssembly · ${(r1.text.length / 1024).toFixed(1)} KB canonical JSON`, result.status !== "ok");
     }
@@ -239,7 +244,22 @@ function download(name: string, blob: Blob) {
 }
 
 // ------------------------------------------------------------------ wiring
-els.form.addEventListener("submit", (e) => { e.preventDefault(); void generate(); });
+els.form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  void generate().then(() => {
+    // On a phone the map sits under the form: bring the result into view.
+    const stage = document.querySelector(".stage");
+    if (stage && matchMedia("(max-width: 860px)").matches && stage.getBoundingClientRect().top > innerHeight * 0.6) stage.scrollIntoView({ block: "start" });
+  });
+});
+// Native validation stops the submit with a generic bubble; say what is wrong in the status line too.
+els.form.addEventListener("invalid", (e) => {
+  const el = e.target as HTMLInputElement;
+  const name = el.id === "seed" || el.id === "seed2" ? "Seed" : (el.dataset.param ?? el.id);
+  const rule = el.id === "seed" || el.id === "seed2" ? "a whole number from 0 to 18446744073709551615"
+    : el.type === "number" ? `a whole number from ${el.min} to ${el.max}${el.step === "2" ? ", odd" : ""}` : "a valid value";
+  setStatus(`${name} must be ${rule}.`, true);
+}, true);
 els.generator.addEventListener("change", () => { buildParams({}); void generate(); });
 els.dice.addEventListener("click", () => { els.seed.value = randomSeed(); void generate(); });
 els.compare.addEventListener("change", () => {

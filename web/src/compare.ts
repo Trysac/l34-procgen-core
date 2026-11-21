@@ -61,7 +61,7 @@ function table() {
       if (v !== undefined && v === best) td.className = "ok";
     }
   }
-  el("perf-note").textContent = b.date ? `Recorded ${b.date} on ${b.machine ?? "the build machine"}; lower is better, best per row in green.` : "No recorded results yet.";
+  el("perf-note").textContent = b.date ? `Recorded ${b.date} on ${b.machine ?? "the build machine"}; lower is better, best per row in bold green.` : "No recorded results yet.";
 }
 table();
 

@@ -115,7 +115,7 @@ int cmd_gen(const std::vector<std::string>& a) {
       have_seed = true;
     } else if (x == "--param") {
       auto v = need("--param");
-      if (!v || v->find('=') == std::string::npos) return usage_short("--param needs key=value");
+      if (!v || v->find('=') == std::string::npos || v->front() == '=') return usage_short("--param needs key=value");
       auto eq = v->find('=');
       params.emplace_back(v->substr(0, eq), v->substr(eq + 1));
     } else if (x.size() > 1 && x[0] == '-') {
@@ -162,7 +162,6 @@ int cmd_gen(const std::vector<std::string>& a) {
   } else {
     write_stdout(text);
   }
-  if (r.status != sw::Status::ok) std::fprintf(stderr, "gen: status %s\n", std::string(sw::status_name(r.status)).c_str());
   return exit_for(r.status);
 }
 

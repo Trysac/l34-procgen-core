@@ -77,7 +77,8 @@ void run_building(const Value& params, Pcg32& rng, Errors& errors, Output& out) 
   {
     int f = 0;
     std::int64_t rem[2] = {L, L};
-    for (auto& r : rooms) {
+    for (std::size_t ri = 0; ri < rooms.size(); ++ri) {
+      Room& r = rooms[ri];
       bool placed = false;
       while (!placed) {
         std::int64_t need[2] = {(r.min_area + depth[0] - 1) / depth[0], (r.min_area + depth[1] - 1) / depth[1]};
@@ -97,7 +98,9 @@ void run_building(const Value& params, Pcg32& rng, Errors& errors, Output& out) 
           ++f;
           rem[0] = rem[1] = L;
           if (f == floors) {
+            // Not in spec 11; matches the C# reference (see cpp/SPEC-FINDINGS.md, F1).
             out.status = Status::contradiction;
+            out.stats.set("rooms_placed", I(static_cast<std::int64_t>(ri)));
             return;
           }
         }

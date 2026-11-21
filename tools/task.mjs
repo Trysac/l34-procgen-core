@@ -132,6 +132,17 @@ const steps = {
     process.stdout.write(r.out + r.err);
     return { ok: r.code === 0, detail: r.out.trim().split("\n").pop() };
   },
+  manifest: () => {
+    const r = sh("node", ["tools/validate-manifest.mjs"], { capture: true });
+    process.stdout.write(r.out + r.err);
+    if (r.code === 2) return { ok: true, skipped: true, detail: "platform schema checkout not found" };
+    return { ok: r.code === 0, detail: r.out.trim() };
+  },
+  devlog: () => {
+    const r = sh(python, ["-I", "tools/devlog-lint.py"], { capture: true });
+    process.stdout.write(r.out);
+    return { ok: r.code === 0, detail: r.out.trim().split("\n").pop() };
+  },
   "web-check": () => {
     if (!existsSync(join(WEB, "package.json"))) return { ok: false, detail: "web/ not present" };
     const r = sh("npm", ["run", "check", "--silent"], { cwd: WEB, shell: isWin });
@@ -216,7 +227,7 @@ function record(target, t0) {
 }
 
 // ---------------------------------------------------------------- targets
-const CI_STEPS = ["build-cs", "format-cs", "test-cs", "golden-cs", "build-cpp", "test-cpp", "golden-cpp", "crossdiff", "golden-wasm", "schemas", "web-check", "web-test", "gitleaks", "audit-deps"];
+const CI_STEPS = ["build-cs", "format-cs", "test-cs", "golden-cs", "build-cpp", "test-cpp", "golden-cpp", "crossdiff", "golden-wasm", "schemas", "manifest", "devlog", "web-check", "web-test", "gitleaks", "audit-deps"];
 
 const targets = {
   setup() {

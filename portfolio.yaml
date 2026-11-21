@@ -1,0 +1,62 @@
+# Portfolio Hub manifest (doc 06 §6.1, mesh §6 bis). Validate: node tools/validate-manifest.mjs
+schemaVersion: 1
+id: l34-procgen-core
+title: Seedworks — deterministic procedural generation
+tagline: Same seed, same world in C#, C++ and the browser
+type: developer-tool
+domains: [gamedev, procedural-generation, determinism]
+status: beta
+featured: false
+period: { start: '2026-11', end: null }
+role: Architect and sole engineer (spec, C#, C++, WASM, playground)
+stack: [c#, dotnet, c++, webassembly, typescript, vite, cmake, zig, xunit, catch2]
+links:
+  repo: https://github.com/Trysac/l34-procgen-core
+  demo: null # needs-miguel: https://seedworks.<PORTFOLIO_DOMAIN> once the domain exists
+  video: null
+  docs: https://github.com/Trysac/l34-procgen-core/tree/main/docs
+  caseStudy: hub
+problem: >-
+  Seeded levels only work when a seed means the same map everywhere; generators tied to one
+  runtime drift between engine, server and browser. Seedworks makes 13 generators byte-identical
+  in C#, C++ and WebAssembly and proves it with 260 golden hashes and randomised cross-checks.
+outcomes:
+  - 260/260 golden cases pass in C#, native C++ and C++ compiled to WebAssembly
+  - 0 disagreements between C# and C++ on randomised cross-checks (see evidence/)
+  - Invariants of all 13 generators checked by property tests in both languages
+  - C# library line coverage above 95 percent with zero runtime dependencies
+evidence:
+  - { kind: eval, source: evidence/2026-11-21/eval-summary.json, date: '2026-11-21' }
+  - { kind: other, source: bench/results/latest.json, date: '2026-11-21' }
+highlights: [determinism, cross-language, property-testing, webassembly]
+learnings:
+  - A draw-by-draw normative spec let an independent agent implement C++ from text alone.
+  - Golden hashes, property tests and crossdiff each catch bugs the other two miss.
+  - Errors must be deterministic too, which is why both languages share one strict JSON reader.
+visibility: public
+draft: true
+commercial:
+  name: Seedworks
+  nameValidated: false
+  elevatorPitch: >-
+    Procedural levels drift when a seed must mean the same map on server, browser and engine.
+    Seedworks makes 13 generators byte-identical in C#, C++ and WebAssembly, proven by 260 golden hashes.
+  proofs:
+    - 260/260 golden cases in three runtimes
+    - 0 crossdiff disagreements between C# and C++
+    - Property tests for every generator invariant
+  audience: Unity and Unreal developers, engine and tools recruiters, buyers of the Trysac Kits
+  differentiator: Unlike engine-bound generators, determinism across languages is a verifiable contract
+  hook: If two players type the same seed, do they really get the same world everywhere?
+  keywords: [procedural generation, deterministic, wave function collapse, dungeon generator, maze, webassembly]
+mesh:
+  provides:
+    - { kind: file, name: procgen-request.v1, schema: spec/schemas/procgen-request.v1.json }
+    - { kind: file, name: procgen-result.v1, schema: spec/schemas/procgen-result.v1.json }
+    - { kind: cli, name: pgk }
+  consumes: []
+  keys: [seed, spec_version]
+  resources: []
+  tech: auto
+  related:
+    - { project: l35-blender-assets-as-code, type: complements, note: Low-poly assets placed on Seedworks layouts }

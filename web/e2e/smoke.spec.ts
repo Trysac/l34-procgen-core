@@ -30,7 +30,7 @@ test("every generator renders without errors", async ({ page }) => {
 
 test("invalid parameters are reported, not thrown", async ({ page }) => {
   await page.goto("./?g=maze.prim&seed=1&w=12");
-  await expect(page.locator("#status")).toContainText("invalid_params: w (odd)", { timeout: 15_000 });
+  await expect(page.locator("#status")).toContainText("Some parameters are not valid: w (odd)", { timeout: 15_000 });
 });
 
 test("compare mode and presets", async ({ page }) => {

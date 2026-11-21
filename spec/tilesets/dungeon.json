@@ -1,0 +1,206 @@
+{
+ "name": "dungeon",
+ "license": "MIT (original design, Seedworks)",
+ "tiles": [
+  {
+   "name": "rock",
+   "weight": 24,
+   "sockets": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "floor",
+   "weight": 20,
+   "sockets": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wall_n",
+   "weight": 4,
+   "sockets": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wall_e",
+   "weight": 4,
+   "sockets": [
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wall_s",
+   "weight": 4,
+   "sockets": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "wall_w",
+   "weight": 4,
+   "sockets": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "corner_ne",
+   "weight": 2,
+   "sockets": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "corner_es",
+   "weight": 2,
+   "sockets": [
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "corner_sw",
+   "weight": 2,
+   "sockets": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "corner_wn",
+   "weight": 2,
+   "sockets": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "corridor_ns",
+   "weight": 3,
+   "sockets": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "corridor_ew",
+   "weight": 3,
+   "sockets": [
+    0,
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "corridor_ne",
+   "weight": 1,
+   "sockets": [
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "corridor_es",
+   "weight": 1,
+   "sockets": [
+    0,
+    2,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "corridor_sw",
+   "weight": 1,
+   "sockets": [
+    0,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "corridor_wn",
+   "weight": 1,
+   "sockets": [
+    2,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "door_n",
+   "weight": 1,
+   "sockets": [
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "door_e",
+   "weight": 1,
+   "sockets": [
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "door_s",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "door_w",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    1,
+    2
+   ]
+  }
+ ]
+}

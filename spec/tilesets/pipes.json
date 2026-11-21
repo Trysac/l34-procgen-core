@@ -1,0 +1,226 @@
+{
+ "name": "pipes",
+ "license": "MIT (original design, Seedworks)",
+ "tiles": [
+  {
+   "name": "empty",
+   "weight": 12,
+   "sockets": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "thick_ns",
+   "weight": 4,
+   "sockets": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "thick_ew",
+   "weight": 4,
+   "sockets": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "thick_ne",
+   "weight": 2,
+   "sockets": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "thick_es",
+   "weight": 2,
+   "sockets": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "thick_sw",
+   "weight": 2,
+   "sockets": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "thick_wn",
+   "weight": 2,
+   "sockets": [
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "thin_ns",
+   "weight": 4,
+   "sockets": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "thin_ew",
+   "weight": 4,
+   "sockets": [
+    0,
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "thin_ne",
+   "weight": 2,
+   "sockets": [
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "thin_es",
+   "weight": 2,
+   "sockets": [
+    0,
+    2,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "thin_sw",
+   "weight": 2,
+   "sockets": [
+    0,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "thin_wn",
+   "weight": 2,
+   "sockets": [
+    2,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "reducer_n",
+   "weight": 1,
+   "sockets": [
+    1,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "reducer_s",
+   "weight": 1,
+   "sockets": [
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "reducer_e",
+   "weight": 1,
+   "sockets": [
+    0,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "reducer_w",
+   "weight": 1,
+   "sockets": [
+    0,
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "thick_cross",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "thin_tee_n",
+   "weight": 1,
+   "sockets": [
+    2,
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "name": "thin_tee_e",
+   "weight": 1,
+   "sockets": [
+    2,
+    2,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "thin_tee_s",
+   "weight": 1,
+   "sockets": [
+    0,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "thin_tee_w",
+   "weight": 1,
+   "sockets": [
+    2,
+    0,
+    2,
+    2
+   ]
+  }
+ ]
+}

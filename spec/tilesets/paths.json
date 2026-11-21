@@ -1,0 +1,126 @@
+{
+ "name": "paths",
+ "license": "MIT (original design, Seedworks)",
+ "tiles": [
+  {
+   "name": "grass",
+   "weight": 40,
+   "sockets": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "path_ns",
+   "weight": 6,
+   "sockets": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "path_ew",
+   "weight": 6,
+   "sockets": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "corner_ne",
+   "weight": 3,
+   "sockets": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "corner_es",
+   "weight": 3,
+   "sockets": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "corner_sw",
+   "weight": 3,
+   "sockets": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "corner_wn",
+   "weight": 3,
+   "sockets": [
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "tee_nes",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "tee_esw",
+   "weight": 1,
+   "sockets": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "tee_swn",
+   "weight": 1,
+   "sockets": [
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "tee_wne",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "cross",
+   "weight": 1,
+   "sockets": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

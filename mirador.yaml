@@ -1,0 +1,5 @@
+schema: mirador.v1
+code: "L34"
+name: Seedworks
+phase: F1
+phase_goal: "Executable spec, C# and C++ cores, golden fixtures"

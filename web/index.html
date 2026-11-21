@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seedworks playground</title>
+    <meta name="description" content="Same seed, same world — in C#, C++ and the browser. Deterministic procedural generation: mazes, caves, terrain, tower-defense routes, dungeons, WFC and floorplans." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231e1e24'/%3E%3Cpath d='M3 3h4v4H3zM9 9h4v4H9zM9 3h4v4H9z' fill='%23e9c46a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the generator</a>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>Seedworks</h1>
+          <p class="tagline">Same seed, same world — in C#, C++ and the browser.</p>
+        </div>
+      </div>
+      <nav aria-label="Site">
+        <a href="./compare.html">C# vs C++ vs WASM</a>
+        <a href="https://github.com/Trysac/l34-procgen-core#readme">Docs</a>
+        <a href="https://github.com/Trysac/l34-procgen-core/blob/main/docs/engine-integration.md">Use it in Unity / Unreal</a>
+        <button id="theme" class="ghost" type="button" aria-label="Toggle colour theme">Theme: system</button>
+      </nav>
+    </header>
+
+    <main id="main" class="layout">
+      <form id="controls" class="panel" autocomplete="off">
+        <h2 class="visually-hidden">Request</h2>
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+
+        <label for="generator">Generator</label>
+        <select id="generator"></select>
+
+        <label for="seed">Seed <span class="hint">(u64)</span></label>
+        <div class="row">
+          <input id="seed" inputmode="numeric" pattern="^(0|[1-9][0-9]{0,19})$" required />
+          <button id="dice" type="button" class="ghost" aria-label="Random seed">🎲</button>
+        </div>
+
+        <fieldset id="params"><legend>Parameters</legend></fieldset>
+
+        <label class="check"><input id="compare" type="checkbox" /> Compare with seed</label>
+        <input id="seed2" inputmode="numeric" aria-label="Second seed" disabled />
+
+        <div class="actions">
+          <button id="go" type="submit" class="primary">Generate</button>
+          <button id="verify" type="button">Verify hash</button>
+          <button id="link" type="button">Copy link</button>
+          <button id="json" type="button">Export JSON</button>
+          <button id="png" type="button">Export PNG</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="stage" aria-label="Result">
+        <div class="floors" id="floors" hidden>
+          <span id="floors-label">Floor</span>
+          <div role="radiogroup" aria-labelledby="floors-label" id="floor-buttons"></div>
+        </div>
+        <div class="canvases">
+          <figure>
+            <canvas id="view" width="512" height="512" role="img" aria-label="Generated map"></canvas>
+            <figcaption id="cap1"></figcaption>
+          </figure>
+          <figure id="fig2" hidden>
+            <canvas id="view2" width="512" height="512" role="img" aria-label="Generated map for the second seed"></canvas>
+            <figcaption id="cap2"></figcaption>
+          </figure>
+        </div>
+        <div class="cards">
+          <section class="card" aria-labelledby="h-hash">
+            <h2 id="h-hash">Determinism</h2>
+            <dl id="hash"></dl>
+          </section>
+          <section class="card" aria-labelledby="h-stats">
+            <h2 id="h-stats">Stats</h2>
+            <table id="stats"><tbody></tbody></table>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      MIT · spec 1.0.0 · the core is free; editors, prefabs and art live in the Trysac Kits for Unity and Unreal.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

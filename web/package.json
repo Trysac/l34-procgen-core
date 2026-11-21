@@ -1,0 +1,25 @@
+{
+  "name": "seedworks-playground",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 23400 --strictPort",
+    "build": "npm run types && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 23401 --strictPort",
+    "types": "node scripts/gen-types.mjs",
+    "check": "npm run types && tsc --noEmit",
+    "test": "vitest run --maxWorkers=2 --minWorkers=1",
+    "e2e": "playwright test --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "ajv": "^8.20.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

@@ -39,7 +39,11 @@ flowchart LR
 Stats: `attempts`, `floor`, `largest_region`, `min_region_met`, `regions_removed`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 257×257 | 36.6 | 2.42 |
+| csharp | 257×257 | 88.2 | 5.83 |
+| wasm-node | 257×257 | 64.6 | 4.27 |
 
 ## Try it
 ```bash

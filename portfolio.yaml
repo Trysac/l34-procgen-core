@@ -22,11 +22,12 @@ problem: >-
   in C#, C++ and WebAssembly and proves it with 260 golden hashes and randomised cross-checks.
 outcomes:
   - 260/260 golden cases pass in C#, native C++ and C++ compiled to WebAssembly
-  - 0 disagreements between C# and C++ on randomised cross-checks (see evidence/)
+  - 0 disagreements between C# and C++ in 100 013 randomised cross-checks
   - Invariants of all 13 generators checked by property tests in both languages
   - C# library line coverage above 95 percent with zero runtime dependencies
 evidence:
   - { kind: eval, source: evidence/2026-11-21/eval-summary.json, date: '2026-11-21' }
+  - { kind: lighthouse, source: evidence/2026-11-21/lighthouse-playground.json, date: '2026-11-21' }
   - { kind: other, source: bench/results/latest.json, date: '2026-11-21' }
 highlights: [determinism, cross-language, property-testing, webassembly]
 learnings:

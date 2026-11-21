@@ -30,8 +30,10 @@ mismos bytes canónicos y el mismo SHA-256** en todos los entornos.
 | Métrica | Valor |
 |---|---|
 | Casos dorados (13 generadores × 4 tamaños × 5 semillas) | 260/260 en C#, C++ nativo y C++→WASM |
-| Diff cruzado C# vs C++ | 0 desacuerdos |
-| Cobertura de líneas de la librería C# | 96,8 % |
+| Diff cruzado C# vs C++ | 0 desacuerdos en 100 013 peticiones aleatorias |
+| Cobertura de líneas de la librería C# | 96,4 % |
+| Pruebas | 397 (C#, C++, web) |
+| Módulo WASM | 94 KB con gzip |
 | Dependencias en tiempo de ejecución | 0 |
 
 ## Inicio rápido

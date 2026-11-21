@@ -37,7 +37,11 @@ flowchart LR
 Stats: `biome_0`, `biome_1`, `biome_2`, `biome_3`, `biome_4`, `biome_5`, `max_height`, `mean_height`, `min_height`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 257×257 | 137.2 | 9.06 |
+| csharp | 257×257 | 109.8 | 7.25 |
+| wasm-node | 257×257 | 133.3 | 8.80 |
 
 ## Try it
 ```bash

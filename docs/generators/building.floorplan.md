@@ -37,7 +37,11 @@ flowchart LR
 Stats: `floors_used`, `interior_doors`, `placements`, `rooms`, `stairs`, `windows`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 32×32 | 8904.2 | 9.12 |
+| csharp | 32×32 | 8054.2 | 8.25 |
+| wasm-node | 32×32 | 8666.9 | 8.87 |
 
 ## Try it
 ```bash

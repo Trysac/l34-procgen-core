@@ -40,7 +40,11 @@ flowchart LR
 Stats: `attempts`, `branch_cells`, `buildable`, `expansions`, `length`, `turns`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 128×128 | 51.9 | 0.85 |
+| csharp | 128×128 | 73.0 | 1.20 |
+| wasm-node | 128×128 | 78.7 | 1.29 |
 
 ## Try it
 ```bash

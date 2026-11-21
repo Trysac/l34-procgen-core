@@ -38,7 +38,11 @@ flowchart LR
 Stats: `boss_distance`, `dead_ends`, `edges`, `locked_edges`, `loops`, `mst_edges`, `rooms`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 257×257 | 4.3 | 0.29 |
+| csharp | 257×257 | 5.9 | 0.39 |
+| wasm-node | 257×257 | 4.1 | 0.27 |
 
 ## Try it
 ```bash

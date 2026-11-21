@@ -36,7 +36,11 @@ flowchart LR
 Stats: `braided`, `cells`, `dead_ends`, `junctions`, `longest_path`, `passages`, `river_pct`, `straights`, `turns`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 257×257 | 66.0 | 4.36 |
+| csharp | 257×257 | 80.3 | 5.31 |
+| wasm-node | 257×257 | 79.9 | 5.28 |
 
 ## Try it
 ```bash

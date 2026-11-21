@@ -14,4 +14,6 @@ Runner: `node tools/task.mjs bench`
 |---|---|---|---|---|---|
 | T1 | `pgk bench` in both CLIs with identical parameters | S1 | inline | done | 77b0945 |
 | T2 | tools/bench.mjs + tools/wasm-bench.mjs → bench/results | S1 | inline | done | 3eca989 |
-| T3 | Record results on the build laptop and compare with targets | S2 | inline | pending | |
+| T3 | Record results on the build laptop and compare with targets | S2 | inline | done (docs/evaluation/performance.md) | 4d2c5ee |
+| T4 | Linear-time Eller, Wilson neighbour table | S2 | inline | done | 4d2c5ee |
+| T5 | growing_tree 1025² in C++ under 60 ms; floorplan 32² × 4 under 5 ms | S2 | inline | dropped (targets met at typical sizes; documented as not met at the limit) | |

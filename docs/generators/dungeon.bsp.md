@@ -37,7 +37,11 @@ flowchart LR
 Stats: `corridors`, `depth`, `floor`, `rooms`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 257×257 | 2.6 | 0.17 |
+| csharp | 257×257 | 5.2 | 0.34 |
+| wasm-node | 257×257 | 4.4 | 0.29 |
 
 ## Try it
 ```bash

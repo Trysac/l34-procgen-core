@@ -1,7 +1,7 @@
 # Seedworks — state
 
-Last update: 2026-11-20 (C# and C++ merged; reviews, bench and release in progress)
-Phase: F5 — Integration, evidence and release
+Last update: 2026-11-21 (v1.0.0 released; repository public; only needs-miguel items remain)
+Phase: F6 — Released v1.0.0; waiting on Miguel for publishing and the Linux phase
 
 ## Waiting on Miguel
 - Publish NuGet `Trysac.Seedworks` with his API key (since 2026-11-20; ref odd/tasks/b3-csharp-core.md T8)
@@ -14,7 +14,7 @@ Phase: F5 — Integration, evidence and release
 none
 
 ## Next step
-- Close make ci on main, record bench, apply review findings, tag v1.0.0 and make the repository public.
+- Miguel: items of docs/handoff/miguel-checklist.md (NuGet key, Cloudflare + domain, reviews, Docker/Linux phase).
 
 ## Blocks
 | Block | Content | Status | Verify |
@@ -24,7 +24,7 @@ none
 | B3 | C# core (netstandard2.1 + net10.0), CLI, xUnit + FsCheck | done (334 tests) | `node tools/task.mjs test` |
 | B4 | Crossdiff and hash closure | done (0 disagreements) | `node tools/task.mjs crossdiff` |
 | B5 | WASM + playground + compare page | done | `node tools/task.mjs e2e` |
-| B6 | Bench and comparison | in-progress | `node tools/task.mjs bench` |
-| B7 | Docs, README, Hub manifest, development report | in-progress | `node tools/task.mjs report` |
-| B8 | Independent reviews, v1.0.0, public repository | in-progress | `node tools/task.mjs ci` |
+| B6 | Bench and comparison | done (bench/results, docs/evaluation/performance.md) | `node tools/task.mjs bench` |
+| B7 | Docs, README, Hub manifest, development report | done | `node tools/task.mjs report` |
+| B8 | Independent reviews, v1.0.0, public repository | done (3 reviews, 34 findings resolved) | `node tools/task.mjs ci` |
 | DP | Docker/Linux phase (matrix, sanitizers, fuzzing) | needs-miguel (authorise Docker) | see odd/tasks/docker-phase.md |

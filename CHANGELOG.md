@@ -19,8 +19,16 @@ compatibility) is tracked separately in `spec/ALGORITHMS.md`.
   and PNG) and C# vs C++ vs WASM comparison page.
 - Development log (`devlog/`) and generated development report.
 
+### Hardening after the independent reviews
+- Errors sorted by UTF-8 bytes in both languages; one error code per parameter.
+- `wfc.tiled` `max_backtracks` range 0–10 000; bounded C++ WFC queue; WASM max memory 256 MB.
+- Optional request field `algo_version` (only "1" in spec 1.x).
+- Playground engine in a Web Worker with a 10 s timeout; CSP and security headers.
+- Linear-time Eller in both languages.
+
 ### Public API
 - C#: `Procgen.Generate(GenRequest|string|byte[])`, `GenRequest`, `GenResult`,
-  `Procgen.GeneratorIds`, `Procgen.SpecVersion`.
+  `Procgen.GeneratorIds`, `Procgen.SpecVersion`; typed facade `Maze`, `Maps`, `Levels`,
+  `ResultLayers`.
 - C++: `sw::generate`, `sw::hash_canonical`, generator ids, version constants; C ABI
   `sw_generate`, `sw_hash`, `sw_free`, `sw_alloc`, `sw_dealloc`.

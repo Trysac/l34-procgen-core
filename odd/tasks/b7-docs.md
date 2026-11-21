@@ -19,6 +19,6 @@ Runner: `node tools/task.mjs schemas`
 | T4 | User guide, roadmap, pitch, threat model, runbooks, legal | S3 | inline | done | c3be7bb |
 | T5 | portfolio.yaml validated against the Hub schema | S2 | inline | done | c3be7bb |
 | T6 | README EN + ES | S1 | inline | done | fa6ea21 |
-| T7 | Development report generated from devlog | S3 | inline | pending | |
+| T7 | Development report generated from devlog | S3 | inline | done | |
 | T8 | Video "one recipe, one agent" (45 s) | S1 | user | needs-miguel (video phase F7 is postponed by the protocol) | |
 | T9 | Resonar launch post (project-release.v1) | S2 | user | needs-miguel (review the draft in docs/pitch.md) | |

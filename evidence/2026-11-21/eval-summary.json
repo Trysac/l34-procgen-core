@@ -1,0 +1,69 @@
+{
+ "schema": "devlog.v1",
+ "type": "ci",
+ "at": "2026-11-21T00:08:12-05:00",
+ "branch": "main",
+ "sha": "4d2c5ee",
+ "target": "eval",
+ "conclusion": "success",
+ "minutes": 1.87,
+ "failed_step": null,
+ "tests_total": 0,
+ "tests_failed": 0,
+ "steps": [
+  {
+   "name": "golden-cs",
+   "ok": true,
+   "skipped": false,
+   "seconds": 5.1
+  },
+  {
+   "name": "golden-cpp",
+   "ok": true,
+   "skipped": false,
+   "seconds": 3.3
+  },
+  {
+   "name": "golden-wasm",
+   "ok": true,
+   "skipped": false,
+   "seconds": 4.4
+  },
+  {
+   "name": "crossdiff-large",
+   "ok": true,
+   "skipped": false,
+   "seconds": 99.1
+  }
+ ],
+ "details": [
+  {
+   "name": "golden-cs",
+   "ok": true,
+   "skipped": false,
+   "ms": 5076,
+   "detail": "golden: 260/260 passed"
+  },
+  {
+   "name": "golden-cpp",
+   "ok": true,
+   "skipped": false,
+   "ms": 3334,
+   "detail": "golden: 260/260 passed"
+  },
+  {
+   "name": "golden-wasm",
+   "ok": true,
+   "skipped": false,
+   "ms": 4365,
+   "detail": "golden (wasm, 4.3 s): 260/260 passed"
+  },
+  {
+   "name": "crossdiff-large",
+   "ok": true,
+   "skipped": false,
+   "ms": 99101,
+   "detail": "100013 requests, 0 disagreements"
+  }
+ ]
+}

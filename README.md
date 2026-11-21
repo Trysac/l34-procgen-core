@@ -42,9 +42,12 @@ same SHA-256** in every runtime.
 | Metric | Value | Evidence |
 |---|---|---|
 | Golden cases (13 generators × 4 sizes × 5 seeds) | 260/260 in C#, C++ native and C++→WASM | `make golden`, `evidence/` |
-| Crossdiff C# vs C++ | 0 disagreements | `evidence/*/crossdiff.json` |
-| Tests | C#: 334 (xUnit + FsCheck), C++: Catch2 suite, web: Vitest + Playwright | `devlog/ci.jsonl` |
-| C# library line coverage | 96.8 % | `make test` |
+| Crossdiff C# vs C++ | 0 disagreements in 100 013 random requests (5 % hostile) | `evidence/2026-11-21/crossdiff.json` |
+| Tests | 397: C# 342 (xUnit + FsCheck, 1 000 seeds per property), C++ 35 Catch2 cases, web 11 Vitest + 9 Playwright (axe WCAG 2.2 AA) | `devlog/ci.jsonl` |
+| Maze 1025² (C++ / C#) | 37–79 ms / 40–93 ms; WASM within 1.5× of native | [performance](docs/evaluation/performance.md) |
+| WASM module | 261 KB raw, 94 KB gzip | `bench/results/latest.json` |
+| Playground Lighthouse | 100 / 100 / 100 / 100 | `evidence/2026-11-21/lighthouse-*.json` |
+| C# library line coverage | 96.4 % | `make test` |
 | Runtime dependencies | 0 (C#: BCL only · C++: standard library only) | `THIRD_PARTY.md` |
 <!-- metrics:end -->
 

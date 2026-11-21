@@ -14,7 +14,7 @@ Every neighbour pair satisfies the socket rules, or status `contradiction`.
 |---|---|
 | `w` | integer 2–128 |
 | `h` | integer 2–128 |
-| `max_backtracks` | integer 0–100000 |
+| `max_backtracks` | integer 0–10000 |
 | `tileset` | built-in name or inline `{tiles:[…]}` |
 
 Knobs in one line: tileset (paths, pipes, dungeon or inline), max_backtracks. Defaults and error codes: [`spec/ALGORITHMS.md` §10](../../spec/ALGORITHMS.md).
@@ -36,7 +36,11 @@ flowchart LR
 Stats: `backtracks`, `decisions`, `distinct_tiles`.
 
 ## Cost
-Run `make bench` to fill this table.
+| Implementation | Size | ns/cell (median) | ms (median) |
+|---|---|---|---|
+| cpp | 128×128 | 477.6 | 7.82 |
+| csharp | 128×128 | 17677.2 | 289.62 |
+| wasm-node | 128×128 | 576.6 | 9.45 |
 
 ## Try it
 ```bash

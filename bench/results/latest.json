@@ -1649,5 +1649,11 @@
   "Seedworks.dll (netstandard2.1)": "102.5 KB",
   "seedworks.wasm (raw / gzip)": "261.0 KB / 94.4 KB"
  },
- "conformance": {}
+ "conformance": {
+  "Evaluated": "2026-11-21",
+  "golden-cs": "golden: 260/260 passed",
+  "golden-cpp": "golden: 260/260 passed",
+  "golden-wasm": "golden (wasm, 4.3 s): 260/260 passed",
+  "crossdiff-large": "100013 requests, 0 disagreements"
+ }
 }

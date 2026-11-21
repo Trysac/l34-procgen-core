@@ -21,7 +21,9 @@ const date = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
 const outDir = join(root, "bench", "results");
 mkdirSync(outDir, { recursive: true });
 
-const ids = spawnSync(impls.csharp, ["list"], { env, encoding: "utf8" }).stdout.trim().split("\n");
+const anyCli = Object.values(impls).find((p) => existsSync(p));
+if (!anyCli) { console.error("no pgk built: run node tools/task.mjs build"); process.exit(1); }
+const ids = (spawnSync(anyCli, ["list"], { env, encoding: "utf8" }).stdout ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
 const all = [];
 for (const [impl, pgk] of Object.entries(impls)) {
   if (!existsSync(pgk)) { console.warn(`skip ${impl}: ${pgk} missing`); continue; }

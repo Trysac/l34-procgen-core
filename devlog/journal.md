@@ -30,3 +30,14 @@
   2 C# CLI bugs (console encoding, crash on `--param w=1e1`). It also listed 10 places where the
   text needed a judgement call that both sides happened to make the same way; all are now
   written into the spec (no output change, still 1.0.0). See `cpp/SPEC-FINDINGS.md`.
+- 23:25 Merged `feat/csharp-core` and `feat/cpp-core` into `main`; first full `make ci` green
+  (16/16 steps, 373 tests, 1.9 min) after fixing the runner itself (format rules, test flags);
+  pushed through the pre-push gate.
+- 23:30–00:10 **Three independent reviews** (code, security, architecture + spec), read-only
+  subagents. They found what the experiment had not: two C#/C++ disagreements on error results
+  that crossdiff never generated (non-BMP keys, compound `mix` errors), a WFC denial of service
+  (2 KB request → 2 GB of WASM memory), an out-of-bounds read in `pgk render`, a quadratic JSON
+  path, and requirement gaps (typed API, 1 000-seed properties, benchmarks, `algo_version`).
+  All fixed or justified (ADR-0013, ADR-0014); 10 spec ambiguities written into the text without
+  changing any output. Lesson: differential testing is only as good as its input generator —
+  reviews found the inputs it was missing, and they now live in `spec/fixtures/regressions.jsonl`.

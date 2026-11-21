@@ -135,6 +135,7 @@ public static class Program
         if (a.Length != 1) return Usage(stderr, "hash needs exactly one file");
         try
         {
+            if (new FileInfo(a[0]).Length > (16L << 20)) { stderr.WriteLine("error: " + a[0] + " is larger than 16 MB"); return 1; }
             var v = JsonReader.Parse(File.ReadAllBytes(a[0]));
             stdout.WriteLine(Canonical.Hash(Canonical.Serialize(v)));
             return 0;
@@ -155,10 +156,16 @@ public static class Program
         foreach (var line in File.ReadAllLines(index))
         {
             if (line.Trim().Length == 0) continue;
-            var c = JsonReader.Parse(Encoding.UTF8.GetBytes(line));
-            string id = c.Get("id")!.Str!;
-            string expected = c.Get("hash")!.Str!;
-            var res = Procgen.Generate(Canonical.Serialize(c.Get("request")!));
+            JsonValue c;
+            try { c = JsonReader.Parse(Encoding.UTF8.GetBytes(line)); }
+            catch (JsonParseException) { fail++; stderr.WriteLine("FAIL malformed line: " + line); continue; }
+            var idv = c.Get("id"); var hv = c.Get("hash"); var rv = c.Get("request");
+            if (idv?.Str is null || hv?.Str is null || rv is null) { fail++; stderr.WriteLine("FAIL malformed case: " + line); continue; }
+            string id = idv.Str, expected = hv.Str;
+            string canonical;
+            try { canonical = Canonical.Serialize(rv); }
+            catch (FormatException) { fail++; stderr.WriteLine("FAIL non-canonical request in " + id); continue; }
+            var res = Procgen.Generate(canonical);
             if (res.Hash == expected) pass++;
             else { fail++; stderr.WriteLine("FAIL " + id + " expected " + expected + " got " + res.Hash); }
         }
@@ -261,12 +268,22 @@ public static class Program
             else return Usage(stderr, "unexpected argument '" + a[i] + "'");
         }
         if (input is null || output is null) return Usage(stderr, "render needs <result.json> -o <out.png>");
-        var v = JsonReader.Parse(File.ReadAllBytes(input));
+        JsonValue v;
+        try { v = JsonReader.Parse(File.ReadAllBytes(input)); }
+        catch (JsonParseException) { stderr.WriteLine("error: " + input + " is not valid JSON"); return 1; }
         var grid = v.Get("grid");
-        if (grid is null || grid.Kind != JsonKind.Object) { stderr.WriteLine("error: result has no grid"); return 1; }
-        int w = (int)grid.Get("w")!.Int, h = (int)grid.Get("h")!.Int;
-        var layer = grid.Get("layers")!.Get("tiles")!;
-        byte[] cells = DecodeU8(layer.Get("data")!.Str!, w * h);
+        var gw = grid?.Get("w"); var gh = grid?.Get("h");
+        var data = grid?.Get("layers")?.Get("tiles")?.Get("data");
+        // Validate before any arithmetic: grids are at most 1025 x 1025 (spec limits).
+        if (gw?.Kind != JsonKind.Int || gh?.Kind != JsonKind.Int || gw.Int < 1 || gh.Int < 1 || gw.Int > 1025 || gh.Int > 1025 || data?.Str is null)
+        {
+            stderr.WriteLine("error: " + input + " has no decodable grid.layers.tiles");
+            return 1;
+        }
+        int w = (int)gw.Int, h = (int)gh.Int;
+        byte[] cells;
+        try { cells = DecodeU8(data.Str, w * h); }
+        catch (FormatException) { stderr.WriteLine("error: tiles layer is not valid base64"); return 1; }
         int pw = w * scale, ph = h * scale;
         var raw = new byte[ph * ((pw * 3) + 1)];
         for (int y = 0; y < ph; y++)

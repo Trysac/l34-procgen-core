@@ -191,8 +191,10 @@ Result generate(std::string_view request) {
     Value empty = Value::object();
     if (params != nullptr && !params->is_object()) errs.add("params", "type");
     for (const auto& m : root.obj)
-      if (m.key != "schema" && m.key != "generator" && m.key != "seed" && m.key != "params")
+      if (m.key != "schema" && m.key != "generator" && m.key != "seed" && m.key != "params" && m.key != "algo_version")
         errs.add(m.key, "unknown");
+    if (const Value* av = root.find("algo_version"); av != nullptr && !(av->is_string() && av->s == "1"))
+      errs.add("algo_version", "invalid");
 
     gen::Output out;
     Pcg32 rng;

@@ -8,7 +8,8 @@
    (`spec/fixtures/full/` has readable references for the small cases).
 
 ## Crossdiff reports a disagreement
-The tool already shrank it into `spec/fixtures/crossdiff-found.jsonl`. Read the spec section of
+The tool already shrank it into `evidence/local/crossdiff-found.jsonl`; after deciding, copy the
+request to `spec/fixtures/regressions.jsonl` (crossdiff runs that file first, every time). Read the spec section of
 that generator first: if two readings are possible, fix the text (spec bug, `category: spec` in
 `devlog/errors.jsonl`), then the code. Add the request as a regression test in both languages.
 

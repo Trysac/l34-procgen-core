@@ -96,8 +96,6 @@ struct Td {
         if (++expansions > kBudget) { expansions_total += expansions; unwind(); return -1; }
         path.push_back(n);
         on_path[static_cast<std::size_t>(n)] = 1;
-        int c = f.c;
-        (void)c;
         if (enter(n, d, nl, nt)) { path_turns = nt; expansions_total += expansions; return 1; }
       } else {
         if (inR[static_cast<std::size_t>(n)]) { path_turns = f.turns; expansions_total += expansions; return 1; }

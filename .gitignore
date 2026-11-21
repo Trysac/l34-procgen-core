@@ -13,6 +13,8 @@ TestResults/
 coverage/
 evidence/local/
 .env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
 .vs/

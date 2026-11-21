@@ -36,7 +36,7 @@ public class InvariantTests
         Assert.Equal(1, TestUtil.Components(t, w, h, b => b == 1));
     }
 
-    [Property(MaxTest = 60)]
+    [Property(MaxTest = 1000)]
     public void MazesAreSpanningTrees(ulong seed, PositiveInt a, PositiveInt b)
     {
         int w = 5 + (2 * (a.Get % 20)), h = 5 + (2 * (b.Get % 20));
@@ -70,7 +70,7 @@ public class InvariantTests
         Assert.True(chi < 260, "chi-square " + chi); // p ≈ 0.001 at df 191
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void BraidRemovesDeadEnds(ulong seed)
     {
         var r0 = TestUtil.Run("maze.kruskal", seed, "{\"w\":21,\"h\":21,\"braid\":0}");
@@ -79,7 +79,7 @@ public class InvariantTests
         Assert.True(TestUtil.Stat(r1, "dead_ends") < TestUtil.Stat(r0, "dead_ends") || TestUtil.Stat(r0, "dead_ends") == 0);
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void CaveHasOneRegionAndSolidBorder(ulong seed, PositiveInt a)
     {
         int w = 8 + (a.Get % 60), h = 8 + ((a.Get * 7) % 50);
@@ -91,7 +91,7 @@ public class InvariantTests
         Assert.Equal(t.Count(b => b == 1), TestUtil.Stat(r, "floor"));
     }
 
-    [Property(MaxTest = 30)]
+    [Property(MaxTest = 1000)]
     public void TerrainBiomesFollowHeights(ulong seed, PositiveInt a)
     {
         int w = 2 + (a.Get % 70), oct = 1 + (a.Get % 8);
@@ -104,7 +104,7 @@ public class InvariantTests
         Assert.Equal(height.Max(x => x), TestUtil.Stat(r, "max_height"));
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void TdRoutesRespectConstraints(ulong seed, PositiveInt a)
     {
         int spawns = 1 + (a.Get % 3);
@@ -123,7 +123,7 @@ public class InvariantTests
         Assert.Equal(t.Count(b => b == 2), TestUtil.Stat(r, "buildable"));
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void BspRoomsDoNotOverlapAndAreConnected(ulong seed, PositiveInt a)
     {
         int w = 16 + (a.Get % 80), h = 16 + ((a.Get * 3) % 60);
@@ -144,7 +144,7 @@ public class InvariantTests
         Assert.Equal(1, TestUtil.Components(TestUtil.Tiles(r), w, h, b => b == 1));
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void DungeonGraphTagsAreConsistent(ulong seed, PositiveInt a)
     {
         int rooms = 4 + (a.Get % 20);
@@ -186,7 +186,7 @@ public class InvariantTests
         return doc.RootElement.GetProperty("tiles").EnumerateArray().Select(t => t.GetProperty("sockets").EnumerateArray().Select(s => s.GetInt32()).ToArray()).ToArray();
     }
 
-    [Property(MaxTest = 30)]
+    [Property(MaxTest = 1000)]
     public void WfcNeighboursMatchSockets(ulong seed, PositiveInt a)
     {
         string ts = new[] { "paths", "pipes", "dungeon" }[a.Get % 3];
@@ -206,7 +206,7 @@ public class InvariantTests
         }
     }
 
-    [Property(MaxTest = 40)]
+    [Property(MaxTest = 1000)]
     public void FloorplansAreReachableWithExteriorWindowsOnly(ulong seed, PositiveInt a)
     {
         string side = new[] { "N", "E", "S", "W" }[a.Get % 4];

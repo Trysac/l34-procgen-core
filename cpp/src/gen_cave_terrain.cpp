@@ -83,7 +83,6 @@ void run_cave(const Value& params, Pcg32& rng, Errors& errors, Output& out) {
     removed = regions > 0 ? regions - 1 : 0;
     if (largest >= min_region || attempt == 8) break;
   }
-  if (attempt > 8) attempt = 8;
 
   std::int64_t floor = 0;
   std::int64_t first = -1;

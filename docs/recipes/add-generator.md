@@ -19,5 +19,11 @@ order; each step has a check.
    disagreement is first a spec question: fix the text, then the code.
 6. **Golden.** Add 20 cases (4 sizes × 5 seeds) with `tools/gen-fixtures` (minor spec version:
    existing hashes must not change). *Check:* `make golden` on the three runtimes.
-7. **Docs.** `python -I tools/gen-docs/gen_docs.py --pgk <pgk>`; CHANGELOG entry; ADR if a
+7. **Everything that lists generator ids** (AR-13): the schema enum, `Procgen.All` (C#),
+   `kGeneratorIds` and the dispatch table (C++), the colours in `web/src/render.ts`, a preset in
+   `spec/presets/presets.json`, `tools/gen-docs/gen_docs.py` (`INFO`), and the bench size limits in
+   both `pgk bench` implementations and `tools/wasm-bench.mjs`. Regenerate the TS types
+   (`cd web && npm run types`). Update the "260" wording in README, badges and `portfolio.yaml` to
+   the new total.
+8. **Docs.** `python -I tools/gen-docs/gen_docs.py --pgk <pgk>`; CHANGELOG entry; ADR if a
    choice was made. *Check:* `make ci` green, then merge.

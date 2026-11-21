@@ -13,7 +13,7 @@ zig c++ -std=c++20 -Os -target wasm32-wasi -mexec-model=reactor \
   -fno-exceptions -fno-rtti -DNDEBUG \
   -I"$here/include" -I"$here/src" \
   "${files[@]}" \
-  -Wl,--strip-all -Wl,--gc-sections \
+  -Wl,--strip-all -Wl,--gc-sections -Wl,--max-memory=268435456 \
   -o "$out/seedworks.wasm"
 raw=$(wc -c < "$out/seedworks.wasm")
 gz=$(gzip -9 -c "$out/seedworks.wasm" | wc -c)

@@ -6,8 +6,12 @@
     <Description>Deterministic procedural generation core: 13 generators (mazes, caves, terrain, TD routes, dungeons, WFC, floorplans) with bit-identical output across C#, C++ and WebAssembly.</Description>
     <PackageTags>procedural-generation;gamedev;maze;dungeon;wfc;deterministic;unity</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);CA1062;CA1716;CA1720;CA1305;CA1307;CA1310;CA1822;CA1805;CA1859;CA1861;CA2201;CA1502;CA1505;CA1506</NoWarn>
+    <NoWarn>$(NoWarn);CA1062;CA1716;CA1720;CA1305;CA1307;CA1310;CA1822;CA1805;CA1859;CA1861;CA2201;CA1502;CA1505;CA1506;CA1510</NoWarn>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../../README.md" Pack="true" PackagePath="/" />

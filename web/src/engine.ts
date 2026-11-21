@@ -73,15 +73,23 @@ export async function loadEngine(source: BufferSource | Response | Promise<Respo
   const call = (fn: (p: number, n: number) => number, text: string): string => {
     const bytes = encoder.encode(text);
     const p = ex.sw_alloc(bytes.length + 1);
-    new Uint8Array(ex.memory.buffer, p, bytes.length).set(bytes);
-    const out = fn(p, bytes.length);
-    ex.sw_dealloc(p, bytes.length + 1);
-    const mem = new Uint8Array(ex.memory.buffer);
-    let end = out;
-    while (mem[end] !== 0) end++;
-    const s = decoder.decode(mem.subarray(out, end));
-    ex.sw_free(out);
-    return s;
+    if (p === 0) throw new Error("WebAssembly core: out of memory");
+    let out = 0;
+    try {
+      new Uint8Array(ex.memory.buffer, p, bytes.length).set(bytes);
+      out = fn(p, bytes.length);
+    } finally {
+      ex.sw_dealloc(p, bytes.length + 1);
+    }
+    if (out === 0) throw new Error("WebAssembly core returned no result");
+    try {
+      const mem = new Uint8Array(ex.memory.buffer);
+      const end = mem.indexOf(0, out);
+      if (end < 0) throw new Error("WebAssembly core returned an unterminated string");
+      return decoder.decode(mem.subarray(out, end));
+    } finally {
+      ex.sw_free(out);
+    }
   };
 
   const engine: Engine = {

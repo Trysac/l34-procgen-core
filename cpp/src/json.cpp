@@ -1,3 +1,4 @@
+#include <set>
 #include "json.hpp"
 
 #include <algorithm>
@@ -66,6 +67,7 @@ class Parser {
     if (depth > kMaxDepth) return fail(ParseError::depth);
     ++p_;
     out = Value::object();
+    std::set<std::string> seen;
     ws();
     if (p_ != end_ && *p_ == '}') { ++p_; return true; }
     for (;;) {
@@ -73,7 +75,8 @@ class Parser {
       if (p_ == end_ || *p_ != '"') return fail(ParseError::json);
       std::string key;
       if (!string(key)) return false;
-      if (out.find(key) != nullptr) return fail(ParseError::duplicate_key);
+      // O(log n) duplicate check (a linear find made 40k-key objects quadratic).
+      if (!seen.insert(key).second) return fail(ParseError::duplicate_key);
       ws();
       if (p_ == end_ || *p_ != ':') return fail(ParseError::json);
       ++p_;

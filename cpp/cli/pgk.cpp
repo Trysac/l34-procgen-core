@@ -358,7 +358,7 @@ int cmd_render(const std::vector<std::string>& a) {
   const sw::json::Value* data = tiles && tiles->is_object() ? tiles->find("data") : nullptr;
   std::vector<std::uint32_t> cells;
   if (!gw || !gh || !gw->is_integer() || !gh->is_integer() || !enc || !data || !enc->is_string() || !data->is_string() ||
-      gw->i < 1 || gh->i < 1 || !sw::rle_decode(enc->s, data->s, cells) ||
+      gw->i < 1 || gh->i < 1 || gw->i > 1025 || gh->i > 1025 || !sw::rle_decode(enc->s, data->s, cells) ||
       cells.size() != static_cast<std::size_t>(gw->i * gh->i)) {
     std::fprintf(stderr, "error: %s has no decodable grid.layers.tiles\n", in.c_str());
     return 1;

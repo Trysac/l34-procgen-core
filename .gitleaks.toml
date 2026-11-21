@@ -16,4 +16,4 @@ regexes = ['''(?i)(change-me|replace-me|your-[a-z-]+-here|sk-example|example-key
 
 [[allowlists]]
 description = "Golden fixtures: base64 tile layers and SHA-256 hashes are generated data, not secrets"
-paths = ['''^spec/fixtures/''', '''^bench/results/''', '''^evidence/''']
+paths = ['''^spec/fixtures/.*.(json|jsonl)$''', '''^bench/results/.*.json$''', '''^evidence/.*.json$''']

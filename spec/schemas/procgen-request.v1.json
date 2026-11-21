@@ -38,6 +38,10 @@
   },
   "params": {
    "type": "object"
+  },
+  "algo_version": {
+   "const": "1",
+   "description": "Optional algorithm generation (spec 1.x has only \"1\"); never echoed."
   }
  },
  "allOf": [
@@ -590,7 +594,7 @@
        "max_backtracks": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 100000
+        "maximum": 10000
        },
        "tileset": {
         "oneOf": [

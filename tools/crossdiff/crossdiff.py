@@ -2,7 +2,8 @@
 """Cross-implementation diff (spec R4 §5): runs N random requests through two `pgk` binaries
 and compares the canonical hashes line by line (`pgk hashes`). The first disagreement is shrunk
 (smaller sizes and simpler parameters while it still disagrees) and saved to
-spec/fixtures/crossdiff-found.jsonl so it becomes a regression case.
+evidence/local/crossdiff-found.jsonl; promote it to spec/fixtures/regressions.jsonl, which every run
+checks first.
 
 Usage:
   python -I tools/crossdiff/crossdiff.py --a <pgk-1> --b <pgk-2> [--count 10000] [--seed 1]
@@ -78,9 +79,13 @@ def random_params(r: random.Random, gen: str) -> dict:
     raise ValueError(gen)
 
 
+ODD_KEYS = ["zz_unknown", "\u00e9t\u00e9", "\uff01", "\U0001F600", "\ue000", "", "A", "w ", "\u0000x"]
+
+
 def mutate(r: random.Random, req: dict) -> str:
-    """Invalid or odd requests: wrong types, out-of-range values, unknown keys, broken JSON."""
-    kind = r.randint(0, 6)
+    """Invalid or odd requests: wrong types, out-of-range values, unknown (also non-BMP) keys,
+    compound errors inside one parameter, broken JSON."""
+    kind = r.randint(0, 9)
     req = json.loads(json.dumps(req))
     p = req.setdefault("params", {})
     keys = list(p.keys()) or ["w"]
@@ -88,7 +93,8 @@ def mutate(r: random.Random, req: dict) -> str:
     if kind == 0:
         p[k] = r.choice([-1, 10**6, "x", 1.5, None, [], {}])
     elif kind == 1:
-        p["zz_unknown"] = 1
+        for key in r.sample(ODD_KEYS, r.randint(1, 4)):
+            p[key] = r.choice([1, "x", None])
     elif kind == 2:
         req["seed"] = r.choice(["01", "-1", "18446744073709551616", "", "1e3", 5])
     elif kind == 3:
@@ -97,6 +103,14 @@ def mutate(r: random.Random, req: dict) -> str:
         return json.dumps(req)[: r.randint(1, 40)]
     elif kind == 5:
         return json.dumps(req).replace("{", '{"schema":"x",', 1)
+    elif kind == 7:
+        p["mix"] = {r.choice(["newest", "random", "oldest", "foo"]): r.choice([-5, 50, 200, "x", 1.5]) for _ in range(3)}
+        p["bands"] = r.choice([[1, "x"], [5, 3, 3], [70000], [], "x"])
+    elif kind == 8:
+        p["rooms"] = r.choice([[{"type": "spa", "min_area": 3}], [{"type": "bath"}], [], [{"type": "bath", "min_area": 999}]])
+        p["tileset"] = r.choice([3, [], "lava", {"tiles": []}, {"tiles": [{"name": "A", "weight": 1, "sockets": [0, 0, 0, 0]}]}])
+    elif kind == 9:
+        req["algo_version"] = r.choice(["1", "2", 1, None])
     else:
         return json.dumps(req, separators=(",", ":"))[:-1] + ',"' + "a" * r.randint(1, 3) + '":[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]}'
     return json.dumps(req)
@@ -104,7 +118,9 @@ def mutate(r: random.Random, req: dict) -> str:
 
 def make_requests(count: int, seed: int, generators: list[str]) -> list[str]:
     r = random.Random(seed)
-    out = []
+    # Fixed regression cases first (reviews and earlier findings), then random ones.
+    reg = ROOT / "spec" / "fixtures" / "regressions.jsonl"
+    out = [l for l in reg.read_text(encoding="utf-8").splitlines() if l.strip()] if reg.exists() else []
     for i in range(count):
         gen = generators[i % len(generators)]
         req = {"schema": "procgen-request.v1", "generator": gen, "seed": str(r.getrandbits(64)), "params": random_params(r, gen)}
@@ -115,7 +131,7 @@ def make_requests(count: int, seed: int, generators: list[str]) -> list[str]:
 def run_hashes(pgk: str, lines: list[str]) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp:
         path = pathlib.Path(tmp) / "requests.jsonl"
-        path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+        path.write_bytes(("\n".join(lines) + "\n").encode("utf-8", "surrogatepass"))
         res = subprocess.run([pgk, "hashes", str(path)], capture_output=True, check=True)
     return res.stdout.decode().splitlines()
 
@@ -153,6 +169,8 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out")
     args = ap.parse_args()
+    if args.out:
+        pathlib.Path(args.out).unlink(missing_ok=True)  # never report a previous run
     a = str(pathlib.Path(args.a).resolve())
     b = str(pathlib.Path(args.b).resolve())
     generators = subprocess.run([a, "list"], capture_output=True, check=True).stdout.decode().split()
@@ -166,7 +184,8 @@ def main() -> int:
     bad = [i for i in range(len(lines)) if ha[i] != hb[i]]
     statuses: dict[str, int] = {}
     for h in ha:
-        s = h.split(" ")[1]
+        parts = h.split(" ")
+        s = parts[1] if len(parts) == 2 else "malformed"
         statuses[s] = statuses.get(s, 0) + 1
     report = {"requests": len(lines), "disagreements": len(bad), "seed": args.seed, "statuses": statuses,
               "seconds_a": round(t1 - t0, 2), "seconds_b": round(t2 - t1, 2), "a": a, "b": b}
@@ -175,9 +194,13 @@ def main() -> int:
         small = shrink(a, b, first)
         report["first"] = first
         report["shrunk"] = small
-        found = ROOT / "spec" / "fixtures" / "crossdiff-found.jsonl"
-        with found.open("a", encoding="utf-8") as f:
-            f.write(small + "\n")
+        # Candidates go to evidence/ (not spec/): a human promotes them to regressions.jsonl.
+        found = ROOT / "evidence" / "local" / "crossdiff-found.jsonl"
+        found.parent.mkdir(parents=True, exist_ok=True)
+        known = set(found.read_text(encoding="utf-8").splitlines()) if found.exists() else set()
+        if small not in known:
+            with found.open("a", encoding="utf-8") as f:
+                f.write(small + "\n")
     print(json.dumps(report, indent=1))
     if args.out:
         out = pathlib.Path(args.out)

@@ -68,11 +68,22 @@ public static class Procgen
     public static GenResult Generate(GenRequest request) => Generate(request.ToJson());
 
     /// <summary>Runs a request given as JSON text.</summary>
-    public static GenResult Generate(string requestJson) => Generate(Encoding.UTF8.GetBytes(requestJson));
+    /// <remarks>A string with a lone surrogate has no UTF-8 form and yields <c>$/json</c>.</remarks>
+    public static GenResult Generate(string requestJson)
+    {
+        if (requestJson is null) throw new ArgumentNullException(nameof(requestJson));
+        byte[] bytes;
+        try { bytes = StrictUtf8.GetBytes(requestJson); }
+        catch (EncoderFallbackException) { return Invalid(null, null, new() { ("$", "json") }); }
+        return Generate(bytes);
+    }
 
-    /// <summary>Runs a request given as UTF-8 bytes. Never throws for bad input.</summary>
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
+
+    /// <summary>Runs a request given as UTF-8 bytes. Never throws for bad input (null is not input).</summary>
     public static GenResult Generate(byte[] request)
     {
+        if (request is null) throw new ArgumentNullException(nameof(request));
         var errors = new List<(string, string)>();
         if (request.Length > MaxRequestBytes) return Invalid(null, null, new() { ("$", "too_large") });
         JsonValue root;
@@ -89,8 +100,11 @@ public static class Procgen
 
         foreach (var kv in root.Members!)
         {
-            if (kv.Key is not ("schema" or "generator" or "seed" or "params")) errors.Add((kv.Key, "unknown"));
+            if (kv.Key is not ("schema" or "generator" or "seed" or "params" or "algo_version")) errors.Add((kv.Key, "unknown"));
         }
+        // Spec §12: the only algorithm generation of spec 1.x is "1"; the field is never echoed.
+        var algo = root.Get("algo_version");
+        if (algo is not null && !(algo.Kind == JsonKind.String && algo.Str == "1")) errors.Add(("algo_version", "invalid"));
         var schema = root.Get("schema");
         if (schema is null || schema.Kind != JsonKind.String || schema.Str != "procgen-request.v1") errors.Add(("schema", "invalid"));
         var g = root.Get("generator");
@@ -141,13 +155,26 @@ public static class Procgen
         return true;
     }
 
+    /// <summary>Byte order of the UTF-8 encodings (spec §2.2); differs from UTF-16 ordinal
+    /// order for characters above U+FFFF vs U+E000–U+FFFF.</summary>
+    internal static int Utf8Compare(string a, string b)
+    {
+        byte[] x = Encoding.UTF8.GetBytes(a), y = Encoding.UTF8.GetBytes(b);
+        int n = Math.Min(x.Length, y.Length);
+        for (int i = 0; i < n; i++)
+        {
+            if (x[i] != y[i]) return x[i] < y[i] ? -1 : 1;
+        }
+        return x.Length.CompareTo(y.Length);
+    }
+
     private static GenResult Invalid(string? generator, string? seed, List<(string Param, string Code)> errors)
     {
         var sorted = new List<(string Param, string Code)>(errors);
         sorted.Sort((a, b) =>
         {
-            int c = string.CompareOrdinal(a.Param, b.Param);
-            return c != 0 ? c : string.CompareOrdinal(a.Code, b.Code);
+            int c = Utf8Compare(a.Param, b.Param);
+            return c != 0 ? c : Utf8Compare(a.Code, b.Code);
         });
         var arr = JsonValue.NewArray();
         (string, string)? last = null;

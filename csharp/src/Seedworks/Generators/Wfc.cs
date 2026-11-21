@@ -87,7 +87,7 @@ internal sealed class WfcTiled : Generator
     public override object Parse(Params p)
     {
         int w = p.Int("w", 24, 2, 128), h = p.Int("h", 24, 2, 128);
-        int mb = p.Int("max_backtracks", 200, 0, 100000);
+        int mb = p.Int("max_backtracks", 200, 0, 10000);
         var raw = p.Raw("tileset");
         List<Tile> tiles = Tilesets.Get("paths");
         JsonValue echo = JsonValue.Of("paths");

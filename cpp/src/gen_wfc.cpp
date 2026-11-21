@@ -1,5 +1,6 @@
 // wfc.tiled (spec 10).
 #include <algorithm>
+#include <cstdlib>
 #include <bit>
 #include <queue>
 #include <tuple>
@@ -63,11 +64,11 @@ const Tileset* builtin_tileset(std::string_view name) {
     for (const auto& e : kEmbedded) {
       json::Value v;
       Tileset ts;
-      json::parse(e.json, v);
       // The built-in files carry extra descriptive keys; only "tiles" matters.
+      if (json::parse(e.json, v) != json::ParseError::none) std::abort();
       json::Value only = json::Value::object();
       if (const json::Value* t = v.find("tiles")) only.set("tiles", *t);
-      parse_tileset(only, ts);
+      if (!parse_tileset(only, ts) || ts.tiles.empty()) std::abort();
       r.emplace_back(std::string(e.name), std::move(ts));
     }
     return r;
@@ -103,6 +104,18 @@ struct Wfc {
   void note(int c) {
     int pc = std::popcount(dom[static_cast<std::size_t>(c)]);
     if (pc > 1) heap.emplace(pc, prio[static_cast<std::size_t>(c)], c);
+    if (heap.size() > 4 * dom.size() + 64) rebuild_heap();
+  }
+  // Drops stale entries: one entry per undecided cell. Selection is unchanged because entries
+  // are validated against the current domain when popped.
+  void rebuild_heap() {
+    std::vector<Entry> fresh;
+    fresh.reserve(dom.size());
+    for (std::size_t c = 0; c < dom.size(); ++c) {
+      int pc = std::popcount(dom[c]);
+      if (pc > 1) fresh.emplace_back(pc, prio[c], static_cast<int>(c));
+    }
+    heap = std::priority_queue<Entry, std::vector<Entry>, std::greater<>>(std::greater<>(), std::move(fresh));
   }
   void change(int c, std::uint64_t nd) {
     trail.emplace_back(c, dom[static_cast<std::size_t>(c)]);
@@ -147,7 +160,7 @@ void run_wfc(const Value& params, Pcg32& rng, Errors& errors, Output& out) {
   Params P(params, errors);
   const int w = static_cast<int>(P.integer("w", 24, 2, 128));
   const int h = static_cast<int>(P.integer("h", 24, 2, 128));
-  const std::int64_t max_bt = P.integer("max_backtracks", 200, 0, 100000);
+  const std::int64_t max_bt = P.integer("max_backtracks", 200, 0, 10000);
   Tileset ts;
   Value ts_param = S("paths");
   if (const Value* v = P.raw("tileset")) {

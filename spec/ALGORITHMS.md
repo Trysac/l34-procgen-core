@@ -52,7 +52,7 @@ Each request creates exactly one stream; every draw in this document comes from 
 
 ### 1.5 Derived draws
 ```
-bounded(n), 1 <= n <= 2^32-1   # Lemire, with rejection
+bounded(n), 1 <= n <= 2^32-1   # Lemire, with rejection; n = 0 never happens (every call site guarantees n >= 1)
   x = next_u32(); m = u64(x) * u64(n); l = u32(m)
   if l < n:
     t = u32(0 - n) mod n        # (2^32 - n) mod n, computed in u32
@@ -97,6 +97,7 @@ weighted(ws)   : total = sum(ws) (all ws >= 1); r = bounded(total);
 | `generator` | required string, one of the 13 ids | `generator` / `unknown` |
 | `seed` | required string `0` or `[1-9][0-9]*`, value ≤ 2^64−1 | `seed` / `invalid` |
 | `params` | optional object (missing = `{}`) | `params` / `type` |
+| `algo_version` | optional string; spec 1.x accepts only `"1"`; never echoed in the result | `algo_version` / `invalid` |
 | other keys | not allowed | `<key>` / `unknown` |
 
 Parameters are only validated when `generator` is valid and `params` is an object. Every
@@ -109,7 +110,8 @@ fails one check is not checked further (e.g. maze `w: 1026` gives only `range`, 
 container gives `json`; a duplicate key before it gives `duplicate_key`).
 
 All errors of a request are collected, **deduplicated and sorted by (`param`, `code`)**
-(ordinal byte order). If there is at least one error the result is `invalid_params`.
+comparing the **UTF-8 bytes** of the strings (this differs from the UTF-16 order that JCS uses
+for object keys in §3.3 when a key is above U+FFFF and another in U+E000–U+FFFF). If there is at least one error the result is `invalid_params`.
 
 ## 3. Result format (`procgen-result.v1`)
 
@@ -184,7 +186,8 @@ A neighbour of a cell exists when it is inside `cw × ch`.
      (Relabelling never changes the output, it only bounds memory to O(w).)
   3. If `j < ch-1`: for `i` in `0..cw-2`: if `set[i] != set[i+1]` and `bounded(2) == 0`
      (short-circuit: no draw when the two sets are equal):
-     carve E from `(i, j)` and replace every `set[x] == set[i+1]` by `set[i]`.
+     carve E from `(i, j)` and, with `old = set[i+1]` captured before the loop, replace every
+     `set[x] == old` by `set[i]`.
      Then `down[i] = (bounded(2) == 0)` for each `i` in order. Then, scanning `i` ascending,
      for each set label at its first occurrence: if none of its cells has `down`, let `M` be
      its cells ascending and set `down[M[bounded(len M)]] = true`. Carve S from every `down`
@@ -238,7 +241,7 @@ array of integers → `type`; length or value out of range → `range`; not stri
 
 ```
 seeds[o] = next_u32()  for o in 0..octaves-1
-lattice(ix, iy, s): k = u32(ix*0x8DA6B343) XOR u32(iy*0xD8163841) XOR u32(s*0xCB1AB31F)
+lattice(ix, iy, s): k = (u32(ix)*0x8DA6B343) XOR (u32(iy)*0xD8163841) XOR (s*0xCB1AB31F)   # cast first, u32 wrap
                     k ^= k>>16; k *= 0x7FEB352D; k ^= k>>15; k *= 0x846CA68B; k ^= k>>16
                     return k >> 16                       # 0..65535
 fade(t)    = (u64(t)*t*(196608 - 2*t)) >> 32           # t in 0..65535, Q16
@@ -289,7 +292,10 @@ ext(c, prev, len, turns):
 ```
 **Branches** `k = 1 .. spawns-1`: side `sk = (s0+1) mod 4` for k = 1, `(s0+3) mod 4` for
 k = 2. `R` = all route cells so far. For `attempt` 1..4: `start = edge(sk, range(2, len(sk)-3))`;
-the attempt fails at once if `start` is in `R` or has a 4-neighbour in `R`. Search as above
+the attempt fails at once if `start` is in `R` or has a 4-neighbour in `R`. The search starts with
+the same initial state (`[start]`, `prev = -1`, `len = 1`, `turns = 0`, shuffle on entry); there is
+no `min_len` check and no Manhattan pruning; `branch_cells` counts the branch's own cells
+including its start and excluding the joined cell of `R`. Search as above
 with `target` removed and these rules for a candidate `n` (in this order): outside or on own
 path → skip; `n` in `R` → **join** (success); border → skip; turns and `nl <= max_len`
 checks; any 4-neighbour `m != c` of `n` on the own path → skip; `q` = 4-neighbours of `n` in
@@ -325,7 +331,8 @@ Recursive `node(rect, depth)` starting at `(1, 1, w-2, h-2)`, depth 0:
   smallest Manhattan distance between centres, ties by lowest (first index, second index).
   Centre = `(x + w/2, y + h/2)`. Corridor:
   - `L`: horizontal-first if `bounded(2) == 0` else vertical-first.
-  - `straight`: if the x-ranges of the two rooms overlap, a vertical segment at
+  - `straight` (ranges are inclusive: `lo = max(a.x, b.x)`, `hi = min(a.x+a.w-1, b.x+b.w-1)`):
+    if the x-ranges of the two rooms overlap, a vertical segment at
     `X = (lo+hi)/2` from centre-y of the first to centre-y of the second; else if the y-ranges
     overlap a horizontal one at `Y = (lo+hi)/2`; else horizontal-first L (no draw).
   Horizontal-first from `(ax,ay)` to `(bx,by)`: cells `(x, ay)` for x between ax and bx, then
@@ -352,7 +359,8 @@ Parameters: `rooms` 12 (4–64), `w` 64, `h` 64 (32–512), `min_size` 4, `max_s
    kept (collinear), edges join consecutive rooms sorted by (cx, cy, index).
 3. **MST + loops**: weight = squared distance; sort by (weight, a, b); Kruskal → kind `mst`.
    For every remaining edge in that order: `chance(loop_ratio)` → kind `loop`.
-4. **Tags**: `start = bounded(rooms)`; BFS hops from start; `boss` = farthest. Every edge
+4. **Tags** (on the final edge set: MST + loops): `start = bounded(rooms)`; BFS hops from start;
+   `boss` = farthest. Every edge
    touching `boss` is `locked: true`, others false. `S` = rooms reachable from start without
    entering `boss`; key candidates = `S` minus start, ascending; `key = cand[bounded(len)]`,
    or `start` if empty (no draw). Treasure: `T` = rooms not in {start, boss, key} ascending;
@@ -369,7 +377,7 @@ object `{"tiles":[{"name","weight","sockets":[n,e,s,w]}]}` with 1–64 tiles, na
 `[a-z0-9_]`, unique, weight 1–1000, sockets 0–255; a value that is neither a string nor an
 object → `tileset`/`type`; an unknown name or any violation inside the object →
 `tileset`/`invalid`),
-`max_backtracks` 200 (0–100 000). Built-in tilesets are listed in `spec/tilesets/*.json` and
+`max_backtracks` 200 (0–10 000). Built-in tilesets are listed in `spec/tilesets/*.json` and
 compiled into every implementation; their files are the source of truth.
 
 Tile `u` may sit in direction `d` of tile `t` iff `t.sockets[d] == u.sockets[opposite(d)]`.
@@ -383,7 +391,8 @@ Domains are bit masks (tile `i` = bit `i`).
    While the state is a contradiction: if there is no decision or `backtracks ==
    max_backtracks` → status `contradiction`; else `backtracks += 1`, pop the last decision,
    restore every domain changed since its trail position, remove its tile from the cell's
-   domain, propagate.
+   domain **recording that removal on the trail** (so popping an earlier decision undoes it), then
+   propagate.
 Layer `tiles` = tile index per cell; legend = index → name. Stats: `backtracks`, `decisions`
 (collapses made, including those later undone), `distinct_tiles` (distinct tile indices in the
 final grid). A contradiction result has stats `backtracks` and `decisions` only. No markers.
@@ -420,7 +429,7 @@ floors `0..floors-2` (`rot` 0 for a vertical hall, 1 horizontal); exterior edges
 with `rot` = side; interior edges, emitted as the cell's E (`rot` 1) or S (`rot` 2) edge when
 the two labels differ and are not both circulation/stairs: `door` if it is a room door, else
 `wall`; `corner` at `(0,0,0)`, `(w-1,0,1)`, `(w-1,h-1,2)`, `(0,h-1,3)` per floor; on
-`floor = floors`, `roof_edge` on boundary cells and `roof_flat` inside.
+`floor = floors`, `roof_edge` on boundary cells and `roof_flat` inside, both with `rot` 0.
 Layers, hall nodes and stairs edges exist for every floor in `0..floors-1`, used or not; the
 stairs cell is labelled 255 on every floor.
 Layers: `tiles` = labels of floor 0, `floor1..floor3` for upper floors (`u8-rle-base64`);
@@ -430,7 +439,13 @@ rectangle, `floor`, `tags [type]`), hall nodes `id = 100+f` (`tags ["hall"]`); e
 `floors_used`, `windows`, `interior_doors`, `placements`, `stairs`.
 
 ## 12. Versioning
+Normalised `params` (§3.1): every declared parameter appears once with its effective value;
+`mix` is echoed with all three keys (missing ones as 0); a built-in `tileset` is echoed as its name
+and an inline one as `{"tiles":[{name, weight, sockets}]}`; `bands` and `rooms` as arrays of
+the effective values. In `dungeon.graph` "Delaunay" means the union of all empty-circumcircle
+triangles: with four cocircular rooms both diagonals are kept (deterministic, maybe not planar).
+
 `spec_version` is SemVer. Any change that alters a canonical result for an existing request is
-a major version; the previous algorithm stays selectable as `algo_version` for at least one
+a major version; the previous algorithm stays selectable through the request field `algo_version` for at least one
 major version. Adding generators or optional parameters with output-preserving defaults is
 minor.

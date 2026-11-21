@@ -333,13 +333,14 @@ void run_maze(std::string_view id, const Value& params, Pcg32& rng, Errors& erro
       if (!type_bad) {
         for (const auto& kv : v->obj) {
           int slot = kv.key == "newest" ? 0 : kv.key == "random" ? 1 : kv.key == "oldest" ? 2 : -1;
-          if (slot < 0 || !kv.value.is_integer()) { type_bad = true; continue; }
+          if (slot < 0 || !kv.value.is_integer()) { type_bad = true; break; }
           if (kv.value.i < 0 || kv.value.i > 100) { range_bad = true; continue; }
           mm[slot] = kv.value.i;
         }
       }
+      // One code per parameter (spec 2.2): type wins over range, range over sum.
       if (type_bad) P.error("mix", "type");
-      if (range_bad) P.error("mix", "range");
+      else if (range_bad) P.error("mix", "range");
       if (!type_bad && !range_bad) {
         if (mm[0] + mm[1] + mm[2] != 100) P.error("mix", "sum");
         else std::copy(mm, mm + 3, mix);

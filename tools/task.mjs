@@ -169,7 +169,7 @@ const steps = {
     let detail = vulnerable ? "vulnerable NuGet packages" : "NuGet: 0 vulnerable";
     let ok = r.code === 0 && !vulnerable;
     if (existsSync(join(WEB, "package-lock.json"))) {
-      const a = sh("npm", ["audit", "--audit-level=high", "--omit=dev"], { cwd: WEB, shell: isWin, capture: true });
+      const a = sh("npm", ["audit", "--audit-level=high"], { cwd: WEB, shell: isWin, capture: true });
       ok = ok && a.code === 0;
       detail += a.code === 0 ? ", npm: 0 high" : ", npm audit failed";
     }

@@ -28,6 +28,7 @@ const char* sw_generate(const char* req, size_t len) {
 }
 
 const char* sw_hash(const char* json, size_t len) {
+  if (len > (std::size_t{16} << 20)) return dup(std::string());  // hash input capped at 16 MB
   SW_TRY {
     return dup(sw::hash_canonical(std::string_view(json == nullptr ? "" : json, json == nullptr ? 0 : len)));
   } SW_CATCH_ALL {

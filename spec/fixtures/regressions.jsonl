@@ -1,0 +1,13 @@
+{"schema":"procgen-request.v1","generator":"maze.prim","seed":"1","params":{"😀":1,"！":1}}
+{"schema":"procgen-request.v1","generator":"maze.prim","seed":"1","params":{"":1,"😀":1,"z":1}}
+{"schema":"procgen-request.v1","generator":"maze.growing_tree","seed":"1","params":{"mix":{"newest":200,"foo":1}}}
+{"schema":"procgen-request.v1","generator":"maze.growing_tree","seed":"1","params":{"mix":{"newest":200,"random":-1}}}
+{"schema":"procgen-request.v1","generator":"wfc.tiled","seed":"7","params":{"tileset":3}}
+{"schema":"procgen-request.v1","generator":"maze.wilson","seed":"7","params":{"😀":1}}
+{"schema":"procgen-request.v1","generator":"building.floorplan","seed":"0","params":{"w":5,"h":5,"floors":1,"rooms":[{"type":"guard","min_area":256}]}}
+{"schema":"procgen-request.v1","generator":"maze.prim","seed":"3","algo_version":"1","params":{"w":7,"h":7}}
+{"schema":"procgen-request.v1","generator":"maze.prim","seed":"3","algo_version":"2"}
+{"schema":"procgen-request.v1","generator":"terrain.fbm","seed":"1","params":{"bands":[1,"x",3],"w":2.5,"octaves":99}}
+{"schema":"procgen-request.v1","generator":"dungeon.bsp","seed":"9","params":{"w":513,"h":16,"min_room":12,"corridor":"straight"}}
+{"schema":"procgen-request.v1","generator":"path.td_route","seed":"2","params":{"w":8,"h":8,"min_len":60,"max_len":60,"spawns":3}}
+{"schema":"procgen-request.v1","generator":"wfc.tiled","seed":"11","params":{"w":12,"h":12,"tileset":{"tiles":[{"name":"a","weight":1,"sockets":[1,2,3,4]}]}}}

@@ -1,9 +1,9 @@
-import { loadEngine, sha256Hex, type Engine } from "./engine";
+import { sha256Hex } from "./engine";
+import { EngineClient } from "./client";
 import { paramSpecs, generatorIds, queryToState, stateToQuery, buildRequest, randomSeed, canonical, parseValue, type PlaygroundState } from "./params";
 import { render } from "./render";
 import type { Result, OkResult } from "./result";
 import specData from "./generated/spec-data.json";
-import wasmUrl from "./wasm/seedworks.wasm?url";
 
 type SpecData = {
   requestSchema: Parameters<typeof paramSpecs>[0];
@@ -25,7 +25,8 @@ const els = {
 };
 
 const DEFAULT: PlaygroundState = { generator: "maze.wilson", seed: "42", params: { w: 31, h: 31 } };
-let engine: Engine | undefined;
+const engine = new EngineClient(10_000);
+let busy = false;
 let current: { text: string; result: Result; request: string } | undefined;
 let second: { text: string; result: Result } | undefined;
 let floor = 0;
@@ -134,29 +135,36 @@ function writeState(s: PlaygroundState) {
 }
 
 // ------------------------------------------------------------------ run
-function generate() {
-  if (!engine) return;
+async function generate() {
+  if (busy) return;
+  busy = true;
   const s = readState();
   const request = buildRequest(s);
-  const text = engine.generate(request);
-  const ms = engine.lastMs;
-  const result = JSON.parse(text) as Result;
-  current = { text, result, request };
-  second = undefined;
-  if (s.compareSeed) {
-    const t2 = engine.generate(buildRequest({ ...s, seed: s.compareSeed }));
-    second = { text: t2, result: JSON.parse(t2) as Result };
+  setStatus("Generating…");
+  try {
+    const r1 = await engine.call("generate", request);
+    const result = JSON.parse(r1.text) as Result;
+    current = { text: r1.text, result, request };
+    second = undefined;
+    if (s.compareSeed) {
+      const r2 = await engine.call("generate", buildRequest({ ...s, seed: s.compareSeed }));
+      second = { text: r2.text, result: JSON.parse(r2.text) as Result };
+    }
+    history.replaceState(null, "", stateToQuery(s));
+    floor = 0;
+    if (result.status === "invalid_params") {
+      setStatus("invalid_params: " + result.errors.map((e) => `${e.param} (${e.code})`).join(", "), true);
+    } else {
+      setStatus(`${result.status} · ${r1.ms.toFixed(1)} ms in WebAssembly · ${(r1.text.length / 1024).toFixed(1)} KB canonical JSON`, result.status !== "ok");
+    }
+    draw();
+    await showHash(false);
+    showStats();
+  } catch (e) {
+    setStatus(`The WebAssembly core stopped (${e instanceof Error ? e.message : String(e)}). Try a smaller request.`, true);
+  } finally {
+    busy = false;
   }
-  history.replaceState(null, "", stateToQuery(s));
-  floor = 0;
-  if (result.status === "invalid_params") {
-    setStatus("invalid_params: " + result.errors.map((e) => `${e.param} (${e.code})`).join(", "), true);
-  } else {
-    setStatus(`${result.status} · ${ms.toFixed(1)} ms in WebAssembly · ${(text.length / 1024).toFixed(1)} KB canonical JSON`, result.status !== "ok");
-  }
-  draw();
-  void showHash(false);
-  showStats();
 }
 
 function tilesetFor(r: OkResult) {
@@ -191,9 +199,9 @@ function draw() {
 }
 
 async function showHash(full: boolean) {
-  if (!current || !engine) return;
+  if (!current) return;
   const rows: [string, string, string?][] = [];
-  const moduleHash = engine.hash(current.text);
+  const moduleHash = (await engine.call("hash", current.text)).text;
   rows.push(["SHA-256 (wasm)", moduleHash]);
   if (full) {
     const webcrypto = await sha256Hex(current.text);
@@ -231,19 +239,19 @@ function download(name: string, blob: Blob) {
 }
 
 // ------------------------------------------------------------------ wiring
-els.form.addEventListener("submit", (e) => { e.preventDefault(); generate(); });
-els.generator.addEventListener("change", () => { buildParams({}); generate(); });
-els.dice.addEventListener("click", () => { els.seed.value = randomSeed(); generate(); });
+els.form.addEventListener("submit", (e) => { e.preventDefault(); void generate(); });
+els.generator.addEventListener("change", () => { buildParams({}); void generate(); });
+els.dice.addEventListener("click", () => { els.seed.value = randomSeed(); void generate(); });
 els.compare.addEventListener("change", () => {
   els.seed2.disabled = !els.compare.checked;
   if (els.compare.checked && !els.seed2.value) els.seed2.value = randomSeed();
-  generate();
+  void generate();
 });
 els.preset.addEventListener("change", () => {
   const p = data.presets[Number(els.preset.value)];
   if (!p) return;
   writeState({ generator: p.request.generator, seed: p.request.seed, params: p.request.params });
-  generate();
+  void generate();
 });
 $("verify").addEventListener("click", () => void showHash(true));
 $("link").addEventListener("click", async () => {
@@ -266,11 +274,6 @@ async function main() {
   fillGenerators();
   writeState(queryToState(location.search, DEFAULT));
   setStatus("Loading the WebAssembly core…");
-  try {
-    engine = await loadEngine(fetch(wasmUrl));
-    generate();
-  } catch (e) {
-    setStatus(`Could not load the WebAssembly core: ${String(e)}`, true);
-  }
+  await generate();
 }
 void main();

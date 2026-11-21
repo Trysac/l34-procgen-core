@@ -1,5 +1,6 @@
 // Property tests: generator invariants over many seeds.
 #include <algorithm>
+#include <cstdlib>
 #include <catch2/catch_test_macros.hpp>
 #include <map>
 #include <set>
@@ -11,7 +12,11 @@ using swt::Doc;
 using swt::run;
 
 namespace {
-constexpr int kSeeds = 40;
+const int kSeeds = [] {
+  const char* e = std::getenv("SW_PROPERTY_SEEDS");
+  int v = e ? std::atoi(e) : 0;
+  return v > 0 ? v : 1000;
+}();
 const char* kMazes[] = {"maze.backtracker", "maze.prim", "maze.kruskal", "maze.wilson", "maze.eller", "maze.growing_tree"};
 }  // namespace
 

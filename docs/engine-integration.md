@@ -28,8 +28,9 @@ if (r.IsOk) { var json = r.Json; /* parse with your JSON lib or JsonUtility-comp
    MSVC 17.x or clang; see `docs/toolchain.md`), or add `cpp/` with `add_subdirectory`.
 2. Create `Source/ThirdParty/Seedworks/Seedworks.Build.cs` (`Type = ModuleType.External`,
    `PublicIncludePaths` → `cpp/include`, `PublicAdditionalLibraries` → the `.lib`/`.a`).
-3. Call `sw::generate(json)`; the core throws no exceptions and does no I/O, so it is safe on any
-   thread (one call = one independent stream).
+3. Call `sw::generate(json)`: no exception crosses the API (bad input gives `invalid_params`;
+   out-of-memory is caught and reported), the core does no I/O and has no global state, so it is
+   safe on any thread (one call = one independent stream).
 4. Feed placements to PCG or to an ISM per module type. No UE code lives in this repository.
 
 ## CMake `FetchContent`

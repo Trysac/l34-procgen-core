@@ -164,7 +164,7 @@ std::string_view status_name(Status s) {
 }
 
 Result generate(std::string_view request) {
-  try {
+  SW_TRY {
     if (request.size() > kMaxRequestBytes) return invalid_simple("too_large");
     Value root;
     switch (json::parse(request, root)) {
@@ -234,19 +234,19 @@ Result generate(std::string_view request) {
     s.reserve(1024);
     json::write_canonical(r, s);
     return Result{out.status, std::move(s)};
-  } catch (...) {
+  } SW_CATCH_ALL {
     // Resource exhaustion only; malformed input never throws.
     return invalid_simple("json");
   }
 }
 
 bool canonicalize(std::string_view text, std::string& out) {
-  try {
+  SW_TRY {
     json::Value v;
     if (json::parse(text, v) != json::ParseError::none) return false;
     out.clear();
     return json::write_canonical(v, out);
-  } catch (...) {
+  } SW_CATCH_ALL {
     return false;
   }
 }

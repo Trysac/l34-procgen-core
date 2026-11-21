@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "seedworks/capi.h"
+#include "gen_common.hpp"
 #include "seedworks/seedworks.hpp"
 
 namespace {
@@ -19,17 +20,17 @@ const char* dup(const std::string& s) {
 extern "C" {
 
 const char* sw_generate(const char* req, size_t len) {
-  try {
+  SW_TRY {
     return dup(sw::generate(std::string_view(req == nullptr ? "" : req, req == nullptr ? 0 : len)).json);
-  } catch (...) {
+  } SW_CATCH_ALL {
     return nullptr;
   }
 }
 
 const char* sw_hash(const char* json, size_t len) {
-  try {
+  SW_TRY {
     return dup(sw::hash_canonical(std::string_view(json == nullptr ? "" : json, json == nullptr ? 0 : len)));
-  } catch (...) {
+  } SW_CATCH_ALL {
     return nullptr;
   }
 }

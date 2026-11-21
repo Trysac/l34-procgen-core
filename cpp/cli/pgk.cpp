@@ -143,7 +143,10 @@ int cmd_gen(const std::vector<std::string>& a) {
     Value p = Value::object();
     for (auto& [k, v] : params) {
       Value pv;
-      if (sw::json::parse(v, pv) != sw::json::ParseError::none || pv.kind == Value::Kind::number) pv = Value::string(v);
+      std::string probe;
+      // JSON made of integers, strings, booleans, null, arrays and objects only; else a string.
+      if (sw::json::parse(v, pv) != sw::json::ParseError::none || !sw::json::write_canonical(pv, probe))
+        pv = Value::string(v);
       bool replaced = false;
       for (auto& m : p.obj)
         if (m.key == k) { m.value = pv; replaced = true; }

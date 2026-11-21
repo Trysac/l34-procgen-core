@@ -12,6 +12,15 @@
 #include "rng.hpp"
 #include "seedworks/seedworks.hpp"
 
+// Exceptions are optional (the WASM build uses -fno-exceptions); only resource exhaustion throws.
+#if defined(__cpp_exceptions)
+#define SW_TRY try
+#define SW_CATCH_ALL catch (...)
+#else
+#define SW_TRY if (true)
+#define SW_CATCH_ALL else
+#endif
+
 namespace sw::gen {
 
 using json::Value;

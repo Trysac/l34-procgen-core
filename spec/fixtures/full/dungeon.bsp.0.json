@@ -1,0 +1,99 @@
+{
+ "generator": "dungeon.bsp",
+ "graph": {
+  "edges": [
+   {
+    "a": 0,
+    "b": 1,
+    "kind": "corridor"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "kind": "corridor"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "kind": "corridor"
+   }
+  ],
+  "nodes": [
+   {
+    "floor": 0,
+    "h": 4,
+    "id": 0,
+    "tags": [],
+    "w": 6,
+    "x": 2,
+    "y": 2
+   },
+   {
+    "floor": 0,
+    "h": 11,
+    "id": 1,
+    "tags": [],
+    "w": 6,
+    "x": 2,
+    "y": 8
+   },
+   {
+    "floor": 0,
+    "h": 9,
+    "id": 2,
+    "tags": [],
+    "w": 11,
+    "x": 11,
+    "y": 3
+   },
+   {
+    "floor": 0,
+    "h": 8,
+    "id": 3,
+    "tags": [],
+    "w": 9,
+    "x": 11,
+    "y": 14
+   }
+  ]
+ },
+ "grid": {
+  "h": 24,
+  "layers": {
+   "tiles": {
+    "data": "MgAGARIABgEDAAsBBAAUAQQABgEDAAsBBwABAQUACwEHAAEBBQALAQQABgEDAAsBBAAGAQMACwEEAAYBAwALAQQABgEDAAsBBAAGAQgAAQEJAAYBCAABAQkABgEDAAkBBgAGAQMACQEGAAYBAwAJAQYABgEDAAkBBgAGAQMACQEPAAkBDwAJAQ8ACQE0AA==",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "wall",
+   "1": "floor"
+  },
+  "w": 24
+ },
+ "markers": [
+  {
+   "kind": "start",
+   "x": 5,
+   "y": 4
+  }
+ ],
+ "params": {
+  "corridor": "L",
+  "h": 24,
+  "max_depth": 2,
+  "min_room": 3,
+  "w": 24
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "0",
+ "spec_version": "1.0.0",
+ "stats": {
+  "corridors": 3,
+  "depth": 2,
+  "floor": 268,
+  "rooms": 4
+ },
+ "status": "ok"
+}

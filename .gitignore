@@ -18,3 +18,7 @@ __pycache__/
 .vs/
 .idea/
 *.log
+web/src/generated/
+web/src/wasm/
+web/test-results/
+web/playwright-report/

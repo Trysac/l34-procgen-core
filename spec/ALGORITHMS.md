@@ -103,7 +103,10 @@ Parameters are only validated when `generator` is valid and `params` is an objec
 parameter is optional and has a default. For each declared parameter that is present:
 wrong JSON type → `type`; integer outside its range → `range`; value not in the enum →
 `invalid`; plus the extra codes listed per generator. Unknown parameter keys → `unknown`.
-Cross-parameter checks run only when both parameters are individually valid.
+Cross-parameter checks run only when both parameters are individually valid. A value that
+fails one check is not checked further (e.g. maze `w: 1026` gives only `range`, never `odd`).
+"First failure wins" in §2.1 means first in text order (a syntax error before a too-deep
+container gives `json`; a duplicate key before it gives `duplicate_key`).
 
 All errors of a request are collected, **deduplicated and sorted by (`param`, `code`)**
 (ordinal byte order). If there is at least one error the result is `invalid_params`.
@@ -179,7 +182,8 @@ A neighbour of a cell exists when it is inside `cw × ch`.
   1. for `i` in order: if `set[i] == 0`: `set[i] = next`, `next = next + 1`.
   2. Relabel the row by first occurrence to `1, 2, ...` and set `next` = (labels used) + 1.
      (Relabelling never changes the output, it only bounds memory to O(w).)
-  3. If `j < ch-1`: for `i` in `0..cw-2`: if `set[i] != set[i+1]` and `bounded(2) == 0`:
+  3. If `j < ch-1`: for `i` in `0..cw-2`: if `set[i] != set[i+1]` and `bounded(2) == 0`
+     (short-circuit: no draw when the two sets are equal):
      carve E from `(i, j)` and replace every `set[x] == set[i+1]` by `set[i]`.
      Then `down[i] = (bounded(2) == 0)` for each `i` in order. Then, scanning `i` ascending,
      for each set label at its first occurrence: if none of its cells has `down`, let `M` be
@@ -247,7 +251,8 @@ height(x,y) = ( sum_o noise_o(x,y) * 2^(octaves-1-o) ) / (2^octaves - 1)
 biome(x,y)  = number of bands b with height >= b
 ```
 Layers: `tiles` = biome (`u8-rle-base64`), `height` (`u16le-rle-base64`). Legend: with the
-default 5 bands `deep_water, water, beach, grass, forest, mountain`; otherwise `biome_0..n`.
+default 5 bands `deep_water, water, beach, grass, forest, mountain` (also when `bands` is given
+explicitly and equals the default); otherwise `biome_0..n`.
 Stats: `min_height`, `max_height`, `mean_height` (floor), `biome_<k>` count for every biome.
 No markers.
 
@@ -290,7 +295,10 @@ path → skip; `n` in `R` → **join** (success); border → skip; turns and `nl
 checks; any 4-neighbour `m != c` of `n` on the own path → skip; `q` = 4-neighbours of `n` in
 `R`: more than one → skip; then count the expansion and push `n`; if exactly one, join at it
 (success) without entering `n`'s own `ext`.
-If the main route or any branch fails all 4 attempts → status `contradiction`.
+If the main route or any branch fails all 4 attempts → status `contradiction` with stats
+`expansions` and `attempts` only. The expansion that exceeds the budget is counted (the
+increment happens before the check). Joining by stepping onto `R` counts no expansion; in
+practice the `q == 1` rule always joins first, since a cell next to `R` is never entered.
 
 **Buildable**: `free = w*h - |R|`; `target = free * buildable_ratio / 100`; candidates = cells
 not in `R` with Chebyshev distance ≤ 2 to some cell of `R`, index order; `shuffle`; the first
@@ -358,7 +366,9 @@ Nodes `{id=i, x, y, w, h, floor 0, tags}`; markers `start`, `boss`, `key`, `trea
 ## 10. `wfc.tiled`
 Parameters: `w` 24, `h` 24 (2–128), `tileset` `"paths"` (`paths|pipes|dungeon`, or an inline
 object `{"tiles":[{"name","weight","sockets":[n,e,s,w]}]}` with 1–64 tiles, names 1–32 chars
-`[a-z0-9_]`, unique, weight 1–1000, sockets 0–255; any violation → `tileset`/`invalid`),
+`[a-z0-9_]`, unique, weight 1–1000, sockets 0–255; a value that is neither a string nor an
+object → `tileset`/`type`; an unknown name or any violation inside the object →
+`tileset`/`invalid`),
 `max_backtracks` 200 (0–100 000). Built-in tilesets are listed in `spec/tilesets/*.json` and
 compiled into every implementation; their files are the source of truth.
 
@@ -375,7 +385,8 @@ Domains are bit masks (tile `i` = bit `i`).
    restore every domain changed since its trail position, remove its tile from the cell's
    domain, propagate.
 Layer `tiles` = tile index per cell; legend = index → name. Stats: `backtracks`, `decisions`
-(collapses made, including those later undone), `distinct_tiles`. No markers.
+(collapses made, including those later undone), `distinct_tiles` (distinct tile indices in the
+final grid). A contradiction result has stats `backtracks` and `decisions` only. No markers.
 
 ## 11. `building.floorplan`
 Parameters: `w` 8, `h` 6 (modules of 2 m, 5–32), `floors` 2 (1–4), `entrance_side` `"S"`
@@ -391,7 +402,8 @@ storage workshop office common guard lookout`) and `min_area` (1–256); else `r
 3. **Assignment**: floor `f = 0`, remaining lengths `remA = remB = L`. For each room in order:
    `need(R) = ceil(min_area / depth(R))`; try the region with more remaining length (tie A),
    then the other; if neither fits, `f += 1` with fresh lengths and retry; `f == floors` →
-   status `contradiction`.
+   status `contradiction` with the single stat `rooms_placed` (rooms assigned before the one
+   that did not fit).
 4. **Slack**: for each floor ascending, region A then B, with `k` rooms and slack
    `L - sum(need)`: repeat slack times `room[bounded(k)].len += 1` (skipped if `k = 0`; the
    region then stays circulation). Rooms are laid along the hall from coordinate 0 in
@@ -409,6 +421,8 @@ with `rot` = side; interior edges, emitted as the cell's E (`rot` 1) or S (`rot`
 the two labels differ and are not both circulation/stairs: `door` if it is a room door, else
 `wall`; `corner` at `(0,0,0)`, `(w-1,0,1)`, `(w-1,h-1,2)`, `(0,h-1,3)` per floor; on
 `floor = floors`, `roof_edge` on boundary cells and `roof_flat` inside.
+Layers, hall nodes and stairs edges exist for every floor in `0..floors-1`, used or not; the
+stairs cell is labelled 255 on every floor.
 Layers: `tiles` = labels of floor 0, `floor1..floor3` for upper floors (`u8-rle-base64`);
 legend `{"0":"circulation","255":"stairs"}`. Graph: room nodes `id = r+1` (`x,y,w,h` of its
 rectangle, `floor`, `tags [type]`), hall nodes `id = 100+f` (`tags ["hall"]`); edges

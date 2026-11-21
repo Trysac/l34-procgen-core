@@ -1,0 +1,57 @@
+{
+ "name": "warehouse",
+ "w": 32,
+ "h": 32,
+ "floors": 4,
+ "entrance_side": "N",
+ "rooms": [
+  {
+   "type": "storage",
+   "min_area": 200
+  },
+  {
+   "type": "storage",
+   "min_area": 200
+  },
+  {
+   "type": "office",
+   "min_area": 30
+  },
+  {
+   "type": "common",
+   "min_area": 40
+  },
+  {
+   "type": "bath",
+   "min_area": 8
+  },
+  {
+   "type": "storage",
+   "min_area": 150
+  },
+  {
+   "type": "storage",
+   "min_area": 150
+  },
+  {
+   "type": "workshop",
+   "min_area": 120
+  },
+  {
+   "type": "storage",
+   "min_area": 200
+  },
+  {
+   "type": "office",
+   "min_area": 20
+  },
+  {
+   "type": "storage",
+   "min_area": 250
+  },
+  {
+   "type": "storage",
+   "min_area": 180
+  }
+ ]
+}

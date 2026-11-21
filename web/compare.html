@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seedworks — C# vs C++ vs WebAssembly</title>
+    <meta name="description" content="Conformance, performance and size of the two Seedworks implementations built from the same specification, plus the WebAssembly build measured live in your browser." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231e1e24'/%3E%3Cpath d='M3 3h4v4H3zM9 9h4v4H9zM9 3h4v4H9z' fill='%23e9c46a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the comparison</a>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>C# vs C++ vs WebAssembly</h1>
+          <p class="tagline">One specification, two implementations, three runtimes — same bytes.</p>
+        </div>
+      </div>
+      <nav aria-label="Site"><a href="./index.html">Playground</a><a href="https://github.com/Trysac/l34-procgen-core#readme">Docs</a></nav>
+    </header>
+    <main id="main" class="wrap">
+      <section class="card" aria-labelledby="h-conf">
+        <h2 id="h-conf">Conformance</h2>
+        <div id="conformance"></div>
+      </section>
+      <section class="card" aria-labelledby="h-perf" style="margin-top:16px">
+        <h2 id="h-perf">Performance (ns per cell, median)</h2>
+        <p id="perf-note" class="tagline"></p>
+        <div style="overflow-x:auto"><table class="metrics" id="perf"></table></div>
+        <p><button id="run" type="button" class="primary" style="width:auto">Measure WebAssembly in this browser</button> <span id="run-status" role="status" aria-live="polite"></span></p>
+      </section>
+      <section class="card" aria-labelledby="h-size" style="margin-top:16px">
+        <h2 id="h-size">Size and factory cost</h2>
+        <div id="size"></div>
+      </section>
+    </main>
+    <footer class="foot">Numbers are read from <code>bench/results/latest.json</code>, regenerated with <code>make bench</code>.</footer>
+    <script type="module" src="/src/compare.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>pgk</AssemblyName>
+    <RootNamespace>Seedworks.Cli</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>$(NoWarn);CA1062;CA1305;CA1307;CA1310;CA1031;CA1303;CA1305;CA1859;CA1861;CA1502;CA1505;CA1506</NoWarn>
+    <InternalsVisibleTo>Seedworks.Tests</InternalsVisibleTo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Seedworks/Seedworks.csproj" />
+    <EmbeddedResource Include="../../../spec/cli-help.txt" LogicalName="cli-help.txt" />
+    <InternalsVisibleTo Include="Seedworks.Tests" />
+  </ItemGroup>
+</Project>

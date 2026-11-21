@@ -11,3 +11,22 @@
 - Wrote `spec/ALGORITHMS.md`: the normative, draw-by-draw description of the 13 generators,
   the request validation and the canonical result. It is what makes the C# and C++
   implementations comparable (and the crossdiff meaningful).
+- 22:20–22:35 C# implementation of the 13 generators, strict JSON reader, canonical writer and
+  `pgk` (gen/hash/check/hashes/render/bench/list). First smoke run: every generator ok; images
+  rendered and inspected (maze, cave, terrain, TD route, BSP, graph dungeon, WFC, floorplan).
+- Launched the C++ implementation in parallel (separate worktree `feat/cpp-core`) with the
+  independence rule: the C++ side reads only `spec/` and may run the C# CLI as a black box.
+  This is the experiment of the ficha (§11): which implementation reaches 260/260 first and how
+  many crossdiff disagreements are spec errors.
+- 22:40 C# tests: 67 → 329 (RNG vectors, strict JSON, validation codes, FsCheck invariants for
+  every generator including a χ² uniformity test of Wilson on 3×3, 260 golden cases). Line
+  coverage of the library 96.8 %.
+- 22:45 Golden fixtures *proposed* by C#: 260 cases (13 × 4 sizes × 5 seeds) + 26 full results;
+  `pgk check spec/fixtures` → 260/260 in 5.7 s. Crossdiff tool (C# vs C#, 10 000 requests) 15 s.
+- 23:05 **Experiment result, part 1:** the C++ core, written by an independent agent from
+  `spec/ALGORITHMS.md` only, matched **260/260 golden hashes on its first build**. The
+  black-box comparison found 4 disagreements, none in a generator: 1 spec gap (contradiction
+  stats of floorplans), 1 spec wording that C# had read wrongly (tileset of the wrong JSON type),
+  2 C# CLI bugs (console encoding, crash on `--param w=1e1`). It also listed 10 places where the
+  text needed a judgement call that both sides happened to make the same way; all are now
+  written into the spec (no output change, still 1.0.0). See `cpp/SPEC-FINDINGS.md`.

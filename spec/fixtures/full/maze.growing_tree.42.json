@@ -1,0 +1,59 @@
+{
+ "generator": "maze.growing_tree",
+ "graph": {
+  "edges": [],
+  "nodes": []
+ },
+ "grid": {
+  "h": 11,
+  "layers": {
+   "tiles": {
+    "data": "DAADAQEAAwEBAAEBAgABAQEAAQEDAAEBAQABAQIAAQEBAAUBAQABAQYAAQEDAAEBAgAHAQEAAQEIAAEBAQABAQIABwEBAAEBAgABAQUAAQEBAAEBAgADAQEABQEMAA==",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "wall",
+   "1": "floor"
+  },
+  "w": 11
+ },
+ "markers": [
+  {
+   "kind": "start",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "kind": "goal",
+   "x": 1,
+   "y": 3
+  }
+ ],
+ "params": {
+  "braid": 0,
+  "h": 11,
+  "mix": {
+   "newest": 50,
+   "oldest": 0,
+   "random": 50
+  },
+  "w": 11
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "42",
+ "spec_version": "1.0.0",
+ "stats": {
+  "braided": 0,
+  "cells": 25,
+  "dead_ends": 6,
+  "junctions": 4,
+  "longest_path": 13,
+  "passages": 24,
+  "river_pct": 24,
+  "straights": 6,
+  "turns": 9
+ },
+ "status": "ok"
+}

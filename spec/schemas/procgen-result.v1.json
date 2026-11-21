@@ -1,0 +1,356 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://seedworks.dev/schemas/procgen-result.v1.json",
+ "title": "procgen-result.v1",
+ "description": "A Seedworks generation result in canonical JSON (RFC 8785). See spec/ALGORITHMS.md §3.",
+ "oneOf": [
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema",
+    "spec_version",
+    "generator",
+    "seed",
+    "status",
+    "params",
+    "grid",
+    "graph",
+    "placements",
+    "markers",
+    "stats"
+   ],
+   "properties": {
+    "schema": {
+     "const": "procgen-result.v1"
+    },
+    "spec_version": {
+     "type": "string",
+     "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generator": {
+     "enum": [
+      "maze.backtracker",
+      "maze.prim",
+      "maze.kruskal",
+      "maze.wilson",
+      "maze.eller",
+      "maze.growing_tree",
+      "cave.cellular",
+      "terrain.fbm",
+      "path.td_route",
+      "dungeon.bsp",
+      "dungeon.graph",
+      "wfc.tiled",
+      "building.floorplan"
+     ]
+    },
+    "seed": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "ok",
+      "contradiction"
+     ]
+    },
+    "params": {
+     "type": "object"
+    },
+    "grid": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "w",
+        "h",
+        "legend",
+        "layers"
+       ],
+       "properties": {
+        "w": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "h": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "legend": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
+        },
+        "layers": {
+         "type": "object",
+         "required": [
+          "tiles"
+         ],
+         "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "encoding",
+           "data"
+          ],
+          "properties": {
+           "encoding": {
+            "enum": [
+             "u8-rle-base64",
+             "u16le-rle-base64"
+            ]
+           },
+           "data": {
+            "type": "string",
+            "contentEncoding": "base64"
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    },
+    "graph": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "nodes",
+      "edges"
+     ],
+     "properties": {
+      "nodes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "x",
+         "y",
+         "w",
+         "h",
+         "floor",
+         "tags"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "x": {
+          "type": "integer"
+         },
+         "y": {
+          "type": "integer"
+         },
+         "w": {
+          "type": "integer"
+         },
+         "h": {
+          "type": "integer"
+         },
+         "floor": {
+          "type": "integer"
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "edges": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "a",
+         "b",
+         "kind"
+        ],
+        "properties": {
+         "a": {
+          "type": "integer"
+         },
+         "b": {
+          "type": "integer"
+         },
+         "kind": {
+          "enum": [
+           "corridor",
+           "mst",
+           "loop",
+           "door",
+           "stairs"
+          ]
+         },
+         "locked": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "placements": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "module",
+       "x",
+       "y",
+       "floor",
+       "rot"
+      ],
+      "properties": {
+       "module": {
+        "enum": [
+         "floor",
+         "wall",
+         "wall_window",
+         "door",
+         "corner",
+         "stairs",
+         "roof_flat",
+         "roof_edge"
+        ]
+       },
+       "x": {
+        "type": "integer"
+       },
+       "y": {
+        "type": "integer"
+       },
+       "floor": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+       },
+       "rot": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       }
+      }
+     }
+    },
+    "markers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "x",
+       "y"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "start",
+         "goal",
+         "spawn",
+         "boss",
+         "key",
+         "treasure",
+         "entrance"
+        ]
+       },
+       "x": {
+        "type": "integer"
+       },
+       "y": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "stats": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema",
+    "spec_version",
+    "generator",
+    "seed",
+    "status",
+    "errors"
+   ],
+   "properties": {
+    "schema": {
+     "const": "procgen-result.v1"
+    },
+    "spec_version": {
+     "type": "string",
+     "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "seed": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status": {
+     "const": "invalid_params"
+    },
+    "errors": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "param",
+       "code"
+      ],
+      "properties": {
+       "param": {
+        "type": "string"
+       },
+       "code": {
+        "enum": [
+         "too_large",
+         "depth",
+         "duplicate_key",
+         "json",
+         "type",
+         "invalid",
+         "unknown",
+         "range",
+         "odd",
+         "sum",
+         "order",
+         "too_large"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

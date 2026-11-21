@@ -1,0 +1,345 @@
+[
+ {
+  "name": "Classic backtracker",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.backtracker",
+   "seed": "7",
+   "params": {
+    "w": 41,
+    "h": 41
+   }
+  }
+ },
+ {
+  "name": "Braided prim",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.prim",
+   "seed": "2026",
+   "params": {
+    "w": 41,
+    "h": 31,
+    "braid": 60
+   }
+  }
+ },
+ {
+  "name": "Kruskal grid",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.kruskal",
+   "seed": "99",
+   "params": {
+    "w": 51,
+    "h": 51
+   }
+  }
+ },
+ {
+  "name": "Uniform Wilson",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.wilson",
+   "seed": "42",
+   "params": {
+    "w": 41,
+    "h": 41
+   }
+  }
+ },
+ {
+  "name": "Eller rows",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.eller",
+   "seed": "1234",
+   "params": {
+    "w": 61,
+    "h": 31
+   }
+  }
+ },
+ {
+  "name": "Growing tree, oldest-heavy",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "maze.growing_tree",
+   "seed": "5",
+   "params": {
+    "w": 41,
+    "h": 41,
+    "mix": {
+     "newest": 30,
+     "random": 20,
+     "oldest": 50
+    }
+   }
+  }
+ },
+ {
+  "name": "Mossy cave",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "cave.cellular",
+   "seed": "8",
+   "params": {
+    "w": 96,
+    "h": 64
+   }
+  }
+ },
+ {
+  "name": "Open cavern",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "cave.cellular",
+   "seed": "31",
+   "params": {
+    "w": 96,
+    "h": 64,
+    "fill": 40,
+    "steps": 6
+   }
+  }
+ },
+ {
+  "name": "Archipelago",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "terrain.fbm",
+   "seed": "77",
+   "params": {
+    "w": 192,
+    "h": 128,
+    "scale": 48
+   }
+  }
+ },
+ {
+  "name": "Highlands",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "terrain.fbm",
+   "seed": "3",
+   "params": {
+    "w": 192,
+    "h": 128,
+    "octaves": 7,
+    "bands": [
+     12000,
+     20000,
+     26000,
+     38000,
+     50000
+    ]
+   }
+  }
+ },
+ {
+  "name": "Single-lane TD",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "path.td_route",
+   "seed": "11",
+   "params": {
+    "w": 24,
+    "h": 16
+   }
+  }
+ },
+ {
+  "name": "Three-spawn TD",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "path.td_route",
+   "seed": "64",
+   "params": {
+    "w": 32,
+    "h": 20,
+    "spawns": 3,
+    "max_turns": 16
+   }
+  }
+ },
+ {
+  "name": "BSP keep",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "dungeon.bsp",
+   "seed": "19",
+   "params": {
+    "w": 80,
+    "h": 56
+   }
+  }
+ },
+ {
+  "name": "Straight halls",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "dungeon.bsp",
+   "seed": "23",
+   "params": {
+    "w": 80,
+    "h": 56,
+    "corridor": "straight",
+    "max_depth": 5
+   }
+  }
+ },
+ {
+  "name": "Roguelite floor",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "dungeon.graph",
+   "seed": "404",
+   "params": {
+    "rooms": 16,
+    "w": 80,
+    "h": 64,
+    "loop_ratio": 20
+   }
+  }
+ },
+ {
+  "name": "Labyrinth of rooms",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "dungeon.graph",
+   "seed": "9001",
+   "params": {
+    "rooms": 40,
+    "w": 160,
+    "h": 120,
+    "loop_ratio": 35
+   }
+  }
+ },
+ {
+  "name": "Garden paths",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "wfc.tiled",
+   "seed": "12",
+   "params": {
+    "w": 32,
+    "h": 24,
+    "tileset": "paths"
+   }
+  }
+ },
+ {
+  "name": "Pipeworks",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "wfc.tiled",
+   "seed": "13",
+   "params": {
+    "w": 32,
+    "h": 24,
+    "tileset": "pipes"
+   }
+  }
+ },
+ {
+  "name": "Inn",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "building.floorplan",
+   "seed": "21",
+   "params": {
+    "w": 16,
+    "h": 12,
+    "floors": 3,
+    "entrance_side": "E",
+    "rooms": [
+     {
+      "type": "common",
+      "min_area": 30
+     },
+     {
+      "type": "kitchen",
+      "min_area": 12
+     },
+     {
+      "type": "storage",
+      "min_area": 8
+     },
+     {
+      "type": "dining",
+      "min_area": 20
+     },
+     {
+      "type": "bedroom",
+      "min_area": 10
+     },
+     {
+      "type": "bedroom",
+      "min_area": 10
+     },
+     {
+      "type": "bedroom",
+      "min_area": 10
+     },
+     {
+      "type": "bedroom",
+      "min_area": 10
+     },
+     {
+      "type": "bath",
+      "min_area": 6
+     },
+     {
+      "type": "bedroom",
+      "min_area": 12
+     },
+     {
+      "type": "bedroom",
+      "min_area": 12
+     },
+     {
+      "type": "bath",
+      "min_area": 6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "Watchtower",
+  "request": {
+   "schema": "procgen-request.v1",
+   "generator": "building.floorplan",
+   "seed": "4",
+   "params": {
+    "w": 5,
+    "h": 5,
+    "floors": 4,
+    "entrance_side": "N",
+    "rooms": [
+     {
+      "type": "guard",
+      "min_area": 4
+     },
+     {
+      "type": "storage",
+      "min_area": 2
+     },
+     {
+      "type": "bedroom",
+      "min_area": 4
+     },
+     {
+      "type": "guard",
+      "min_area": 4
+     },
+     {
+      "type": "lookout",
+      "min_area": 6
+     }
+    ]
+   }
+  }
+ }
+]

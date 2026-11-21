@@ -1,0 +1,59 @@
+{
+ "generator": "terrain.fbm",
+ "graph": {
+  "edges": [],
+  "nodes": []
+ },
+ "grid": {
+  "h": 16,
+  "layers": {
+   "height": {
+    "data": "AfGmAUyUAWt8AZaCAT6TAaOhAcS2ARvLAXfTAUPFAaOsAUqgAYyXAe6JAeaEAbOIAY6qAVqZAcuCAR6DAcONAaaYATSqAVXGAdjWAcfIATqxAaihAQCVAZqGAXl/ASmHAR2xATqhAZ2LAX2FAUWJAZKPAWmcAW6/AbrXAbzKAWa2AfKlAeyWAUmHAf57AUuFAWi3AfupATqWASGMAXaLAaCPAUqaAcazAa7DAbTAAbe4AcGwAc6oAYeVAZmDAcuIATa8ARSxAcSeATiQAbGKAY6MARSVASmlAb6sARezAfm1ARa1Ab2zAVWeAcOIAceMAQ6tAUWpAdqfAdyOARaEAdGMAU+cAV+pARuvAbOrAXWkAWGjAUejAT6WAf2JAQ6QAVWQAXSWAZibAeeNAa+AAWGQAZ+mAWOwAR+0AbylAZ6RAYiNATyNAYWJAQuJAayTATeCARWDAdqHAYWHAQCCAR6LAX+aASSnAdCuAcqhAfGMAQ9/Abd3AXN9AfKIAR2UATeAAY95ARN5AXWBAReCAcmFAZqPATGgAT+sAZKhARaOAUp4AUVqAXJ3AYmLARCUAcZ5AR56Af9/AdqIAaiKAWiPAZGZAfGmAW+wAeygAbaIAQ58ATh3AQ5+AdqKAeeTAfl6Aa+BAYuMAYqUAQaXAVGcAXKlATGuAXm0ATugAZmDAYOAAV6FAXiFAWyJAU+RARGRAeaUAY2bAdKiASGmAR6jAVqiAbKlAfOnAdGeAbmNAUaGAe6GAS2BAR59AXKAAeOdAYufAYajAZ6rAX6wAfGlAd6cAWScAVWbAVqdAeyXAUWMAeiIAWF+AXd0AVp1AVKRAYuRARiTAfqcAeWkATWfAVqaAYyYAY+WAc+TASqMASqDAZiAAa18AaZ4AQeDAT6GAdODAUmAAUqJAf+SAYeRAYmPARKLAYyHAQeCAYh8AYN6AZh6AZB8AQt9AZWPAa6LARmKAeWEAT+CAfaCARSDAVqBAXl3AbZvASNvAWBzAeSAASSMAfWIAfOCAcCK",
+    "encoding": "u16le-rle-base64"
+   },
+   "tiles": {
+    "data": "AgMBAgMDAgQBBQEEDQMBBAEFAgQDAwECAQMBBAYDAQQBBQIEAwMBAgEDAQQGAwUEBAMCBAcDBAQaAwIEEgMDAgMDAgIIAwMCAgMDAgUDAQQCAwMCAgMBAgcDAQQVAwECBQMBBAgDAwINAwICCwMFAggDBAIFAw==",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "deep_water",
+   "1": "water",
+   "2": "beach",
+   "3": "grass",
+   "4": "forest",
+   "5": "mountain"
+  },
+  "w": 16
+ },
+ "markers": [],
+ "params": {
+  "bands": [
+   16384,
+   24576,
+   32768,
+   45056,
+   53248
+  ],
+  "h": 16,
+  "octaves": 3,
+  "scale": 8,
+  "w": 16
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "0",
+ "spec_version": "1.0.0",
+ "stats": {
+  "biome_0": 0,
+  "biome_1": 0,
+  "biome_2": 33,
+  "biome_3": 193,
+  "biome_4": 27,
+  "biome_5": 3,
+  "max_height": 55226,
+  "mean_height": 38092,
+  "min_height": 27205
+ },
+ "status": "ok"
+}

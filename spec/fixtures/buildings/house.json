@@ -1,0 +1,29 @@
+{
+ "name": "house",
+ "w": 8,
+ "h": 6,
+ "floors": 2,
+ "entrance_side": "S",
+ "rooms": [
+  {
+   "type": "living",
+   "min_area": 8
+  },
+  {
+   "type": "kitchen",
+   "min_area": 4
+  },
+  {
+   "type": "bath",
+   "min_area": 2
+  },
+  {
+   "type": "bedroom",
+   "min_area": 6
+  },
+  {
+   "type": "bedroom",
+   "min_area": 4
+  }
+ ]
+}

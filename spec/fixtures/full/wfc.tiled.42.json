@@ -1,0 +1,48 @@
+{
+ "generator": "wfc.tiled",
+ "graph": {
+  "edges": [],
+  "nodes": []
+ },
+ "grid": {
+  "h": 8,
+  "layers": {
+   "tiles": {
+    "data": "AgABBwEIAQIBBQEBAwABAwEGAQABAQEDAQgCAAEEAgIBCwEFAQECAAEBAgABAwEJAQcCAAEBAwACAQEAAQQBCgEFAgACAQEAAQEBAAEDAQUBAAEDAQkBBAEJAgABAQIAAQE=",
+    "encoding": "u8-rle-base64"
+   }
+  },
+  "legend": {
+   "0": "grass",
+   "1": "path_ns",
+   "10": "tee_wne",
+   "11": "cross",
+   "2": "path_ew",
+   "3": "corner_ne",
+   "4": "corner_es",
+   "5": "corner_sw",
+   "6": "corner_wn",
+   "7": "tee_nes",
+   "8": "tee_esw",
+   "9": "tee_swn"
+  },
+  "w": 8
+ },
+ "markers": [],
+ "params": {
+  "h": 8,
+  "max_backtracks": 200,
+  "tileset": "paths",
+  "w": 8
+ },
+ "placements": [],
+ "schema": "procgen-result.v1",
+ "seed": "42",
+ "spec_version": "1.0.0",
+ "stats": {
+  "backtracks": 0,
+  "decisions": 64,
+  "distinct_tiles": 12
+ },
+ "status": "ok"
+}

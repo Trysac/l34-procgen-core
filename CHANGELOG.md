@@ -3,6 +3,12 @@
 All notable changes. Format: Keep a Changelog; versions: SemVer. The **spec version** (output
 compatibility) is tracked separately in `spec/ALGORITHMS.md`.
 
+## [1.0.2] — 2026-11-22
+Playground deployed. Spec, generators and golden hashes unchanged.
+### Added
+- Live playground at https://seedworks.josemiguelgomez.dev (Cloudflare Pages project `seedworks`),
+  linked from `portfolio.yaml` and the repository homepage.
+
 ## [1.0.1] — 2026-11-21
 UI/UX audit of the playground ([report](docs/reviews/ux-audit-2026-11-21.md)). Spec, generators
 and golden hashes unchanged.

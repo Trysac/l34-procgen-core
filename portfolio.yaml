@@ -11,7 +11,7 @@ period: { start: '2026-11', end: null }
 role: Architect and sole engineer (spec, C#, C++, WASM, playground)
 stack: [c#, dotnet, c++, webassembly, typescript, vite, cmake, zig, xunit, catch2]
 links:
-  demo: null # needs-miguel: https://seedworks.<PORTFOLIO_DOMAIN> once the domain exists
+  demo: https://seedworks.josemiguelgomez.dev
   video: null
   docs: https://github.com/Trysac/l34-procgen-core/tree/main/docs
   caseStudy: hub

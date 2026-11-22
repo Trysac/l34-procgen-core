@@ -1,6 +1,6 @@
 # Seedworks — state
 
-Last update: 2026-11-21 (v1.0.1: playground UI/UX audit, see docs/reviews/ux-audit-2026-11-21.md; private repository; only needs-miguel items remain)
+Last update: 2026-11-22 (v1.0.2: playground live at https://seedworks.josemiguelgomez.dev; private repository; only needs-miguel items remain)
 Phase: F6 — Released v1.0.0; waiting on Miguel for publishing and the Linux phase
 
 ## Waiting on Miguel

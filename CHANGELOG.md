@@ -3,6 +3,13 @@
 All notable changes. Format: Keep a Changelog; versions: SemVer. The **spec version** (output
 compatibility) is tracked separately in `spec/ALGORITHMS.md`.
 
+## [1.0.3] — 2026-11-22
+Playground CSP only. Spec, generators, WASM and golden hashes unchanged.
+### Fixed
+- The playground CSP (`web/public/_headers`) allows Cloudflare Web Analytics, the cookieless beacon that Cloudflare
+  Pages injects into every page: `script-src` adds `https://static.cloudflareinsights.com` and `connect-src` adds
+  `https://cloudflareinsights.com`. Nothing else is loosened.
+
 ## [1.0.2] — 2026-11-22
 Playground deployed. Spec, generators and golden hashes unchanged.
 ### Added

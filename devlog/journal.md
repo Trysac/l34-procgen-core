@@ -41,3 +41,4 @@
   All fixed or justified (ADR-0013, ADR-0014); 10 spec ambiguities written into the text without
   changing any output. Lesson: differential testing is only as good as its input generator —
   reviews found the inputs it was missing, and they now live in `spec/fixtures/regressions.jsonl`.
+- v1.0.3: Cloudflare Web Analytics enabled (cookieless, Miguel's decision). `web/public/_headers` allows the injected beacon (`script-src https://static.cloudflareinsights.com`) and its reports (`connect-src https://cloudflareinsights.com`). `node tools/task.mjs ci` green (16/16, 388 tests); `web` rebuilt with the released WASM (`cpp/build-wasm/seedworks.wasm`, same SHA-256 as the v1.0.2 dist, asset `seedworks-DxBlL4yX.wasm`) and redeployed.

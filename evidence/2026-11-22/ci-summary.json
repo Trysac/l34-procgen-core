@@ -1,12 +1,12 @@
 {
  "schema": "devlog.v1",
  "type": "ci",
- "at": "2026-11-22T03:14:19-05:00",
+ "at": "2026-11-22T04:31:20-05:00",
  "branch": "main",
- "sha": "76e0f28",
+ "sha": "53fbe0c",
  "target": "ci",
  "conclusion": "success",
- "minutes": 0.82,
+ "minutes": 1.01,
  "failed_step": null,
  "tests_total": 388,
  "tests_failed": 0,
@@ -15,31 +15,31 @@
    "name": "build-cs",
    "ok": true,
    "skipped": false,
-   "seconds": 1.6
+   "seconds": 1.8
   },
   {
    "name": "format-cs",
    "ok": true,
    "skipped": false,
-   "seconds": 6
+   "seconds": 6.4
   },
   {
    "name": "test-cs",
    "ok": true,
    "skipped": false,
-   "seconds": 14.4
+   "seconds": 16.3
   },
   {
    "name": "golden-cs",
    "ok": true,
    "skipped": false,
-   "seconds": 3.4
+   "seconds": 3.2
   },
   {
    "name": "build-cpp",
    "ok": true,
    "skipped": false,
-   "seconds": 1.1
+   "seconds": 1
   },
   {
    "name": "test-cpp",
@@ -57,19 +57,19 @@
    "name": "crossdiff",
    "ok": true,
    "skipped": false,
-   "seconds": 8.3
+   "seconds": 8.2
   },
   {
    "name": "golden-wasm",
    "ok": true,
    "skipped": false,
-   "seconds": 2.8
+   "seconds": 7.4
   },
   {
    "name": "schemas",
    "ok": true,
    "skipped": false,
-   "seconds": 0.4
+   "seconds": 0.9
   },
   {
    "name": "manifest",
@@ -87,25 +87,25 @@
    "name": "web-check",
    "ok": true,
    "skipped": false,
-   "seconds": 1.1
+   "seconds": 2.2
   },
   {
    "name": "web-test",
    "ok": true,
    "skipped": false,
-   "seconds": 0.8
+   "seconds": 2
   },
   {
    "name": "gitleaks",
    "ok": true,
    "skipped": false,
-   "seconds": 0.5
+   "seconds": 1.9
   },
   {
    "name": "audit-deps",
    "ok": true,
    "skipped": false,
-   "seconds": 3.1
+   "seconds": 3.5
   }
  ],
  "details": [
@@ -113,112 +113,112 @@
    "name": "build-cs",
    "ok": true,
    "skipped": false,
-   "ms": 1604,
+   "ms": 1803,
    "detail": ""
   },
   {
    "name": "format-cs",
    "ok": true,
    "skipped": false,
-   "ms": 5980,
+   "ms": 6366,
    "detail": ""
   },
   {
    "name": "test-cs",
    "ok": true,
    "skipped": false,
-   "ms": 14386,
+   "ms": 16332,
    "detail": "342 tests, 0 failed, line coverage Seedworks 96.2 % (gate ≥ 90 %)"
   },
   {
    "name": "golden-cs",
    "ok": true,
    "skipped": false,
-   "ms": 3382,
+   "ms": 3218,
    "detail": "golden: 260/260 passed"
   },
   {
    "name": "build-cpp",
    "ok": true,
    "skipped": false,
-   "ms": 1073,
+   "ms": 1030,
    "detail": ""
   },
   {
    "name": "test-cpp",
    "ok": true,
    "skipped": false,
-   "ms": 2678,
+   "ms": 2682,
    "detail": "35 ctest cases, 0 failed"
   },
   {
    "name": "golden-cpp",
    "ok": true,
    "skipped": false,
-   "ms": 2390,
+   "ms": 2431,
    "detail": "golden: 260/260 passed"
   },
   {
    "name": "crossdiff",
    "ok": true,
    "skipped": false,
-   "ms": 8310,
+   "ms": 8235,
    "detail": "10013 requests, 0 disagreements"
   },
   {
    "name": "golden-wasm",
    "ok": true,
    "skipped": false,
-   "ms": 2828,
-   "detail": "golden (wasm, 2.8 s): 260/260 passed"
+   "ms": 7443,
+   "detail": "golden (wasm, 7.4 s): 260/260 passed"
   },
   {
    "name": "schemas",
    "ok": true,
    "skipped": false,
-   "ms": 399,
+   "ms": 938,
    "detail": "schemas: 315/315 documents valid"
   },
   {
    "name": "manifest",
    "ok": true,
    "skipped": true,
-   "ms": 312,
+   "ms": 272,
    "detail": "platform schema checkout not found"
   },
   {
    "name": "devlog",
    "ok": true,
    "skipped": false,
-   "ms": 73,
+   "ms": 138,
    "detail": "devlog: ok"
   },
   {
    "name": "web-check",
    "ok": true,
    "skipped": false,
-   "ms": 1086,
+   "ms": 2226,
    "detail": ""
   },
   {
    "name": "web-test",
    "ok": true,
    "skipped": false,
-   "ms": 780,
+   "ms": 2028,
    "detail": "11 vitest cases"
   },
   {
    "name": "gitleaks",
    "ok": true,
    "skipped": false,
-   "ms": 483,
+   "ms": 1925,
    "detail": ""
   },
   {
    "name": "audit-deps",
    "ok": true,
    "skipped": false,
-   "ms": 3123,
+   "ms": 3452,
    "detail": "NuGet: 0 vulnerable, npm: 0 high"
   }
  ]

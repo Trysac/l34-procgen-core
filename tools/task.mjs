@@ -113,6 +113,7 @@ const steps = {
   "golden-cpp": () => golden(CPP_PGK),
   "golden-wasm": () => {
     const wasm = join(CPP_DIR, "build-wasm", "seedworks.wasm");
+    if (!existsSync(wasm)) sh("sh", ["cpp/tools/build-wasm.sh"]);
     if (!existsSync(wasm)) return { ok: false, detail: "cpp/build-wasm/seedworks.wasm missing (run cpp/tools/build-wasm.sh)" };
     const r = sh("node", ["tools/wasm-golden.mjs", wasm, "spec/fixtures"], { capture: true });
     process.stdout.write(r.out);

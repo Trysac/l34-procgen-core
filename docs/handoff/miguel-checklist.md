@@ -1,5 +1,19 @@
 # Handoff — what only Miguel can do
 
+## Estado: CERRADO EN CÓDIGO (2026-12-16)
+
+## Falta (Miguel)
+- [ ] Publicar `Trysac.Seedworks` en NuGet — ver `docs/handoff/miguel-checklist.md` punto 1 — requiere tu clave de API de nuget.org
+- [ ] Revisar nombre, decisión MIT y post de lanzamiento — ADR-0006 y ADR-0007 — decisiones de Miguel
+- [ ] Fase Docker/Linux: matriz GCC/Clang/MSVC, sanitizers y fuzzing — `odd/tasks/docker-phase.md` — Docker solo con candado y autorización; este PC no tiene WSL Ubuntu
+- [ ] Vídeo "one recipe, one agent" — fase F7 — lo produce Miguel
+- [ ] Visibilidad: el repo es PÚBLICO y se deja así — `portfolio.yaml` ya dice `visibility: public` con `links.repo` — cualquier cambio de visibilidad es decisión de Miguel
+- [ ] Revisión independiente (diff-reviewer) — la lanza el agente padre — un subagente no puede lanzar otros
+- [ ] CI Linux — ejecutar `make ci` en Linux — este PC no tiene WSL con Ubuntu
+- [ ] trivy — instalar y ejecutar `trivy fs .` — no está instalado en este PC
+- [ ] Lista de términos del empleador en el historial — buscar con la lista del `.env` del portafolio (no se lee) — solo Miguel la tiene (aquí solo se comprobó `utp` y emails distintos de Miguel)
+
+
 Everything else is done and verified locally. Items are ordered; each has where, why and how to
 verify.
 

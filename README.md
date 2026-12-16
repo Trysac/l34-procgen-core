@@ -116,6 +116,17 @@ Install: NuGet `Trysac.Seedworks` (publish pending) or CMake `FetchContent` with
 | `wfc.tiled` | tile maps | every neighbour pair matches sockets, or `contradiction` |
 | `building.floorplan` | modular building, 1–4 floors | rooms reachable, stairs aligned, windows exterior |
 
+## How to verify
+
+```sh
+make setup   # pinned toolchains in .tools/ (dotnet 10.0.404, zig, cmake, ninja) + npm deps
+make ci      # 16 steps: C# and C++ build/tests, 260 golden cases x3 runtimes, 10 000-request crossdiff,
+             # schemas, web checks, gitleaks, dependency audit (about 3 to 7 min; builds the WASM if missing)
+```
+
+Result on 2026-12-16 (Windows, main PC): 16/16 steps ok, 388 tests, 0 failed. `manifest` is skipped when the
+platform schema checkout is absent. The Linux/macOS/MSVC matrix and `make e2e` (Playwright) are not part of this gate.
+
 ## Security
 Untrusted JSON is bounded (64 KB, depth 16, size limits, search budgets) and never throws; the
 cores do no I/O. 5 % of every crossdiff run is hostile input. See [SECURITY.md](SECURITY.md) and

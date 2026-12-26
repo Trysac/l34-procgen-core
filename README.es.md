@@ -2,7 +2,7 @@
 
 **Misma semilla, mismo mundo — en C#, en C++ y en el navegador.**
 
-[Read in English](README.md) · [Generadores](docs/generators/README.md) ·
+[Read in English](README.md) · [Playground](https://seedworks.josemiguelgomez.dev) · [Generadores](docs/generators/README.md) ·
 [Contrato de determinismo](docs/determinism.md) · [Guía de usuario](docs/user-guide/README.md)
 
 ![Playground de Seedworks: terrain.fbm con su hash y estadísticas](docs/img/preview.png)

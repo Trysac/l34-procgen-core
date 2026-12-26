@@ -7,7 +7,7 @@
 [![local gate](https://img.shields.io/badge/make%20ci-green-1f7a4d)](devlog/ci.jsonl)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Leer en español](README.es.md) · [Playground](https://seedworks.example/ "pending deploy") ·
+[Leer en español](README.es.md) · [Playground](https://seedworks.josemiguelgomez.dev) ·
 [Generators](docs/generators/README.md) · [Determinism contract](docs/determinism.md) ·
 [C# vs C++ vs WASM](web/compare.html)
 

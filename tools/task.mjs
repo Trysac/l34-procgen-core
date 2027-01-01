@@ -76,6 +76,10 @@ const steps = {
     const r = sh("dotnet", ["format", "csharp/Seedworks.sln", "--verify-no-changes", "--no-restore", "--severity", "warn"]);
     return { ok: r.code === 0, detail: r.code === 0 ? "" : "run `dotnet format csharp/Seedworks.sln`" };
   },
+  "evidence-paths": () => {
+    const r = sh(process.execPath, ["tools/check-evidence-paths.mjs"], { capture: true });
+    return { ok: r.code === 0, detail: r.code === 0 ? "" : r.out.trim().split("\n").slice(0, 3).join("; ") };
+  },
   "test-cs": () => {
     const testExe = join(root, "csharp", "tests", "Seedworks.Tests", "bin", "Release", "net10.0", "Seedworks.Tests" + exe);
     const covDir = join(root, "csharp", "TestResults");
@@ -266,7 +270,7 @@ const targets = {
   test() { run(["build-cs", "test-cs", "build-cpp", "test-cpp"]); return results.some((r) => !r.ok) ? 1 : 0; },
   golden() { run(["golden-cs", "golden-cpp", "golden-wasm"]); return results.some((r) => !r.ok) ? 1 : 0; },
   crossdiff() { run(["crossdiff"]); return results.some((r) => !r.ok) ? 1 : 0; },
-  lint() { run(["format-cs", "web-check"]); return results.some((r) => !r.ok) ? 1 : 0; },
+  lint() { run(["format-cs", "evidence-paths", "web-check"]); return results.some((r) => !r.ok) ? 1 : 0; },
   schemas() { run(["schemas"]); return results.some((r) => !r.ok) ? 1 : 0; },
   security() { run(["gitleaks", "audit-deps"]); return results.some((r) => !r.ok) ? 1 : 0; },
   ci() {

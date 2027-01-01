@@ -9,6 +9,6 @@
  },
  "seconds_a": 53.82,
  "seconds_b": 43.76,
- "a": "C:\\Users\\Leroy\\dev\\portafolio\\l34-procgen-core\\csharp\\src\\Seedworks.Cli\\bin\\Release\\net10.0\\pgk.exe",
- "b": "C:\\Users\\Leroy\\dev\\portafolio\\l34-procgen-core\\cpp\\build\\pgk.exe"
+ "a": "csharp/src/Seedworks.Cli/bin/Release/net10.0/pgk.exe",
+ "b": "cpp/build/pgk.exe"
 }

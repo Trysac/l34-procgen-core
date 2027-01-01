@@ -3,6 +3,14 @@
 All notable changes. Format: Keep a Changelog; versions: SemVer. The **spec version** (output
 compatibility) is tracked separately in `spec/ALGORITHMS.md`.
 
+## [Unreleased]
+Spec, generators and golden hashes unchanged.
+### Fixed
+- `crossdiff.py` reports repo-relative paths; the local paths in `evidence/2026-11-21/crossdiff.json` are removed.
+- `js-yaml` (development dependency) updated for GHSA-2xrw-5p2q-h55j.
+### Added
+- `evidence-paths` step in `lint` and `ci`: fails when publishable evidence contains a local machine path.
+
 ## [1.0.3] — 2026-11-22
 Playground CSP only. Spec, generators, WASM and golden hashes unchanged.
 ### Fixed

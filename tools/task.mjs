@@ -234,7 +234,7 @@ function record(target, t0) {
 }
 
 // ---------------------------------------------------------------- targets
-const CI_STEPS = ["build-cs", "format-cs", "test-cs", "golden-cs", "build-cpp", "test-cpp", "golden-cpp", "crossdiff", "golden-wasm", "schemas", "manifest", "devlog", "web-check", "web-test", "gitleaks", "audit-deps"];
+const CI_STEPS = ["build-cs", "format-cs", "evidence-paths", "test-cs", "golden-cs", "build-cpp", "test-cpp", "golden-cpp", "crossdiff", "golden-wasm", "schemas", "manifest", "devlog", "web-check", "web-test", "gitleaks", "audit-deps"];
 
 const targets = {
   setup() {

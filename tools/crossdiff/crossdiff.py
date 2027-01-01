@@ -161,6 +161,13 @@ def shrink(a: str, b: str, line: str) -> str:
     return json.dumps(req, separators=(",", ":"))
 
 
+def shown_path(path: str) -> str:
+    """Repo-relative path for the report, or the bare name outside the repo: reports are published."""
+    root = pathlib.Path(__file__).resolve().parents[2]
+    p = pathlib.Path(path)
+    return p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--a", required=True)
@@ -188,7 +195,7 @@ def main() -> int:
         s = parts[1] if len(parts) == 2 else "malformed"
         statuses[s] = statuses.get(s, 0) + 1
     report = {"requests": len(lines), "disagreements": len(bad), "seed": args.seed, "statuses": statuses,
-              "seconds_a": round(t1 - t0, 2), "seconds_b": round(t2 - t1, 2), "a": a, "b": b}
+              "seconds_a": round(t1 - t0, 2), "seconds_b": round(t2 - t1, 2), "a": shown_path(a), "b": shown_path(b)}
     if bad:
         first = lines[bad[0]]
         small = shrink(a, b, first)
